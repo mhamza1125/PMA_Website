@@ -101,6 +101,12 @@ class Order extends Model
         ], 'ur'));
     }
 
+    /** True for the first caller only, even when two requests arrive together. */
+    public function claimPurchaseEvent(): bool
+    {
+        return static::whereKey($this->getKey())->whereNull('purchase_tracked_at')->update(['purchase_tracked_at' => now()]) === 1;
+    }
+
     /**
      * Move the order to a new status and record it. Returns false when the order
      * cannot go there, for example because another tab already changed it.

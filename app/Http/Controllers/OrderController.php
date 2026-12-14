@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreOrderRequest;
 use App\Jobs\SendOrderConfirmation;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Services\OrderLimiter;
 use App\Services\PlaceOrder;
 use App\Services\Pricing;
@@ -29,7 +30,15 @@ class OrderController extends Controller
     {
         $order = Order::with('duplicateOf')->find($request->session()->get('placed_order_id'));
 
-        return $order ? view('thank-you', ['order' => $order]) : redirect()->route('home');
+        if (! $order) {
+            return redirect()->route('home');
+        }
+
+        return view('thank-you', [
+            'order' => $order,
+            // The Pixel reports the purchase once, not again when the page is refreshed.
+            'reportPurchase' => Setting::values()['meta_pixel_id'] !== '' && $order->claimPurchaseEvent(),
+        ]);
     }
 
     private function placeOnce(StoreOrderRequest $request): RedirectResponse

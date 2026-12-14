@@ -1,6 +1,6 @@
 @use('App\Support\PhoneNumber')
 
-<x-layouts.public :title="__('order.thanks.page_title')" :index="false">
+<x-layouts.public :title="__('order.thanks.page_title')" :index="false" :purchase="$reportPurchase ? $order : null">
     <section class="mat text-white">
         <div class="section max-w-2xl py-10 md:py-12">
             <h1 class="text-3xl sm:text-4xl">{{ __('order.thanks.title', ['name' => $order->name]) }}</h1>

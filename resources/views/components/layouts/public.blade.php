@@ -1,4 +1,4 @@
-@props(['title' => null, 'index' => true])
+@props(['title' => null, 'index' => true, 'purchase' => null])
 
 @php
     $locale = app()->getLocale();
@@ -40,6 +40,7 @@
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <x-meta-pixel :purchase="$purchase" />
 </head>
 <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">{{ __('common.skip') }}</a>
