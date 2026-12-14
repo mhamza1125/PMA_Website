@@ -5,6 +5,8 @@ namespace App\Providers;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Middleware\TrustProxies;
+use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -24,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
         }
 
+        // Stored in UTC, shown in Pakistan time and in the page's language.
+        Carbon::macro('local', fn (string $format = 'j F Y, g:i a') => $this->copy()->timezone(config('site.timezone'))->translatedFormat($format));
+
         $this->defineRateLimits();
 
         // Facts about the book (title, author, ...) that the other lang files use as :title, :author, ...
@@ -40,5 +45,13 @@ class AppServiceProvider extends ServiceProvider
                 return Limit::perMinutes($limit['minutes'], $limit['max'])->by($subject);
             });
         }
+
+        RateLimiter::for('tracking', function (Request $request) {
+            $limit = config('site.tracking_limit');
+
+            return Limit::perMinutes($limit['minutes'], $limit['max'])
+                ->by($request->ip())
+                ->response(fn () => redirect()->route('track')->withErrors(['tracking' => __('tracking.errors.limit')], 'tracking'));
+        });
     }
 }

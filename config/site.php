@@ -52,6 +52,9 @@ return [
         'duplicate_hours' => 24,
     ],
 
+    // Tracking lookups allowed per visitor, right or wrong.
+    'tracking_limit' => ['max' => 10, 'minutes' => 10],
+
     // Used until the admin saves the settings page for the first time.
     'defaults' => [
         'book_price' => 1500,

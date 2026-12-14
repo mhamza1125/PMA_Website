@@ -6,5 +6,6 @@
     @include('home.how')
     @include('home.faq')
     @include('home.order')
+    @include('home.track')
     @include('home.order-bar')
 </x-layouts.public>

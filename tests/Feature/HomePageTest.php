@@ -22,6 +22,8 @@ class HomePageTest extends TestCase
                 __('home.gallery.title'),
                 __('home.how.title'),
                 __('home.faq.title'),
+                __('order.title'),
+                __('tracking.title'),
                 __('common.footer.privacy_title'),
             ]);
         }
