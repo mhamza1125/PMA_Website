@@ -23,3 +23,14 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# Let phones keep files they have already downloaded. Files in /build change
+# their name when their content changes, so they can be kept for a year.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(webp|jpe?g|png|svg|ico)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+    <If "%{REQUEST_URI} =~ m#/build/assets/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>

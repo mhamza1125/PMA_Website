@@ -15,7 +15,7 @@ A bilingual (Urdu/English) single-page site that sells one book with cash on del
 - [x] 7. Admin: auth, orders list, details, status, notes, WhatsApp button, settings
 - [x] 8. Printing and CSV export
 - [x] 9. Meta Pixel
-- [ ] 10. Security pass, full test run, deployment guide, content TODO, README
+- [x] 10. Security pass, full test run, deployment guide, content TODO, README
 
 ## Database tables
 
@@ -87,15 +87,15 @@ app/
   Http/Controllers/      HomeController, OrderController, TrackingController
   Http/Controllers/Admin/
   Http/Middleware/       SetLocale, ForceEnglish, SecurityHeaders
-  Http/Requests/         StoreOrderRequest, TrackOrderRequest, Admin/*
+  Http/Requests/         StoreOrderRequest
   Jobs/                  SendOrderConfirmation
   Mail/                  OrderConfirmation
   Models/                Order, OrderStatusHistory, OrderNote, Setting, User
-  Services/              PlaceOrder, OrderNumberGenerator, Pricing
-  Support/               PhoneNumber, OrderFormToken, Contact, Money
+  Services/              PlaceOrder, OrderLimiter, OrderNumberGenerator, Pricing
+  Support/               PhoneNumber, OrderFormToken, OrderFilter, Contact, Money
 config/site.php          videos, gallery, phone, WhatsApp, limits
 lang/en, lang/ur         all public text
-resources/views/         layouts, home + sections, orders, tracking, emails, admin
+resources/views/         components, home sections, thank-you, tracking, emails, errors, admin
 public/images/           placeholder images
 public/build/            committed production assets
 docs/                    PLAN, DEPLOYMENT, CONTENT_TODO
@@ -124,3 +124,8 @@ Choices the brief left open. Each is the simplest standard option.
 10. **City names are stored in English** whichever language the buyer used, so search, CSV and slips are consistent.
 11. **Slips are marked as printed when the print page is opened**, because a browser cannot report whether paper came out. Reprinting updates the date.
 12. **No queue worker is needed:** the confirmation email is sent by the web process after the response has gone out.
+13. **Short database locks guard the order form.** Repeated clicks on one form wait for the first, and the rate limit counters cannot lose a count. Both were checked with simultaneous requests on MariaDB.
+14. **One print run holds at most 150 slips** (50 pages). Press the button again for the rest.
+15. **CSV cells that start with `=`, `+`, `-` or `@` get a leading apostrophe**, so Excel cannot run text typed by a buyer as a formula.
+16. **Fonts are stored in `resources/fonts`** rather than installed through npm, so the build gives the same result on every computer.
+17. **Laravel Pint stays at 1.30**, the last version for PHP 8.2. Composer reports an advisory for it (GHSA-x3fj-vxgr-g763) that is only fixed in a version for PHP 8.3. It is a development tool and is not installed on the server.

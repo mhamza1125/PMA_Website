@@ -33,7 +33,7 @@ class PrintAndExportTest extends TestCase
             ->assertSee('window.print()));', false)
             ->assertViewHas('orders', fn ($printed) => $printed->chunk(3)->count() === 2);
 
-        $this->assertSame([1, 2, 3, 4], Order::whereNotNull('printed_at')->pluck('id')->all());
+        $this->assertSame($chosen->pluck('id')->all(), Order::whereNotNull('printed_at')->oldest('id')->pluck('id')->all());
     }
 
     public function test_all_confirmed_and_not_printed(): void
@@ -70,10 +70,10 @@ class PrintAndExportTest extends TestCase
     public function test_csv_has_the_filtered_orders_with_urdu_intact(): void
     {
         Carbon::setTestNow('2026-03-01 20:30:00');
-        Order::factory()->create(['name' => 'Not included']);
+        $first = Order::factory()->create(['name' => 'Not included']);
         Order::factory()->status(OrderStatus::Confirmed)->create([
             'name' => 'محمد علی', 'phone' => '923001234567', 'whatsapp' => null, 'email' => 'ali@example.com', 'city' => 'Lahore', 'area' => 'Model Town',
-            'address' => "House 12, \"Blue\" gate\nStreet 4", 'notes' => '=HYPERLINK("http://evil.example")', 'quantity' => 2, 'duplicate_of_id' => 1,
+            'address' => "House 12, \"Blue\" gate\nStreet 4", 'notes' => '=HYPERLINK("http://evil.example")', 'quantity' => 2, 'duplicate_of_id' => $first->id,
         ]);
 
         $response = $this->get('/admin/orders/export?status=confirmed')->assertOk()->assertDownload('orders-2026-03-02-013000.csv');
