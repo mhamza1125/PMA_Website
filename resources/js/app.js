@@ -20,4 +20,21 @@ Alpine.data('orderBar', (...ids) => ({
     },
 }));
 
+/** The order form: live total, the two optional fields, and one submit only. */
+Alpine.data('orderForm', (form) => ({
+    ...form,
+    sending: false,
+    init() {
+        // The browser may bring the page back from memory with the button still disabled.
+        window.addEventListener('pageshow', () => (this.sending = false));
+        this.$nextTick(() => this.$refs.errors?.focus());
+    },
+    get books() {
+        return Number(this.quantity) * this.unitPrice;
+    },
+    money(amount) {
+        return this.moneyFormat.replace(':amount', amount.toLocaleString('en-US'));
+    },
+}));
+
 Alpine.start();
