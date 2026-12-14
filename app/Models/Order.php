@@ -80,7 +80,12 @@ class Order extends Model
 
     public function fullAddress(): string
     {
-        return implode(', ', array_filter([$this->address, $this->landmark, $this->area, $this->city]));
+        return "{$this->streetAddress()}, {$this->city}";
+    }
+
+    public function streetAddress(): string
+    {
+        return implode(', ', array_filter([$this->address, $this->landmark, $this->area]));
     }
 
     /** Opens a WhatsApp chat with the buyer, with the confirmation message in Urdu typed in. */

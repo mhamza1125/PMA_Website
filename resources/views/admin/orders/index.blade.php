@@ -50,10 +50,29 @@
             {{ $filter->parameters() ? 'No orders match this search. Change or clear the filters.' : 'No orders yet. New orders appear here as soon as they are placed.' }}
         </p>
     @else
+        {{-- The checkboxes in the table belong to the first form. --}}
+        <div class="mt-4 flex flex-wrap items-center gap-3" x-data="{ selected: 0, count() { this.selected = document.querySelectorAll('[name=\'orders[]\']:checked').length } }" x-init="count()" x-on:change.window="count()">
+            <form id="print-selected" method="post" action="{{ route('admin.orders.print') }}" target="_blank">
+                @csrf
+                <button class="btn-secondary disabled:cursor-not-allowed disabled:opacity-50" x-bind:disabled="selected === 0"><span>Print selected slips (<span x-text="selected">0</span>)</span></button>
+            </form>
+            <form method="post" action="{{ route('admin.orders.print') }}" target="_blank">
+                @csrf
+                <input type="hidden" name="scope" value="unprinted">
+                <button class="btn-secondary disabled:cursor-not-allowed disabled:opacity-50" @disabled($unprinted === 0)>Print all confirmed, not printed yet ({{ $unprinted }})</button>
+            </form>
+            <a href="{{ route('admin.orders.export', $filter->parameters()) }}" class="btn-secondary">Export {{ number_format($orders->total()) }} {{ Str::plural('order', $orders->total()) }} to CSV</a>
+            @error('orders')
+                <p class="font-semibold text-red-700">{{ $message }}</p>
+            @enderror
+        </div>
+
         <div class="mt-4 overflow-x-auto rounded-xl bg-white shadow-sm">
             <table class="w-full text-start">
                 <thead class="border-b border-slate-300 text-sm text-ink-soft">
                     <tr class="*:px-3 *:py-2 *:text-start *:font-normal">
+                        <th><input type="checkbox" aria-label="Select all orders on this page" class="size-5 accent-mat-600" x-data
+                            x-on:click="document.querySelectorAll('[name=\'orders[]\']').forEach((box) => (box.checked = $el.checked))"></th>
                         <th>Order</th>
                         <th>Buyer</th>
                         <th>City</th>
@@ -66,6 +85,7 @@
                 <tbody class="divide-y divide-slate-200">
                     @foreach ($orders as $order)
                         <tr class="align-top *:px-3 *:py-3 hover:bg-mat-50">
+                            <td><input type="checkbox" name="orders[]" value="{{ $order->id }}" form="print-selected" aria-label="Select {{ $order->order_number }}" class="size-5 accent-mat-600"></td>
                             <td class="whitespace-nowrap">
                                 <a href="{{ route('admin.orders.show', $order) }}" class="font-semibold text-mat-600 underline underline-offset-2">{{ $order->order_number }}</a>
                                 <span class="block text-sm text-ink-soft">{{ $order->created_at->local('j M, g:i a') }}</span>

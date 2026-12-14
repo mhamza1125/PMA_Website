@@ -24,6 +24,9 @@ Route::prefix('admin')->name('admin.')->middleware(ForceEnglish::class)->group(f
         Route::post('/logout', [Admin\LoginController::class, 'destroy'])->name('logout');
 
         Route::get('/orders', [Admin\OrderController::class, 'index'])->name('orders.index');
+        Route::get('/orders/export', Admin\ExportController::class)->name('orders.export');
+        Route::get('/orders/print', [Admin\PrintController::class, 'show'])->name('orders.print');
+        Route::post('/orders/print', [Admin\PrintController::class, 'store']);
         Route::get('/orders/{order}', [Admin\OrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}/status', [Admin\OrderController::class, 'updateStatus'])->name('orders.status');
         Route::patch('/orders/{order}/courier', [Admin\OrderController::class, 'updateCourier'])->name('orders.courier');

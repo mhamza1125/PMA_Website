@@ -142,7 +142,12 @@
                         </li>
                     @endforeach
                 </ol>
-                <p class="mt-4 border-t border-slate-200 pt-3 text-sm">{{ $order->printed_at ? 'Slip last printed '.$order->printed_at->local() : 'Slip not printed yet' }}</p>
+                <form method="post" action="{{ route('admin.orders.print') }}" target="_blank" class="mt-4 border-t border-slate-200 pt-4">
+                    @csrf
+                    <input type="hidden" name="orders[]" value="{{ $order->id }}">
+                    <button class="btn-secondary">{{ $order->printed_at ? 'Print slip again' : 'Print slip' }}</button>
+                    <p class="mt-2 text-sm">{{ $order->printed_at ? 'Last printed '.$order->printed_at->local() : 'Not printed yet' }}</p>
+                </form>
             </section>
         </div>
     </div>

@@ -19,6 +19,7 @@ class OrderController extends Controller
         return view('admin.orders.index', [
             'filter' => $filter,
             'orders' => $filter->query()->with('duplicateOf')->paginate(25)->withQueryString(),
+            'unprinted' => Order::where('status', OrderStatus::Confirmed)->whereNull('printed_at')->count(),
             'counts' => Order::query()->toBase()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status'),
         ]);
     }
