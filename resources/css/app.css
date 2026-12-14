@@ -108,7 +108,7 @@
  * its own line height, so the Urdu page overrides them all in one place.
  */
 @layer utilities {
-    [lang='ur'] :is(p, li, dt, dd, a, span, label, summary, button, legend, td, th, figcaption, div) {
+    [lang='ur'] :is(p, li, dt, dd, a, span, strong, label, summary, button, legend, td, th, figcaption, div) {
         line-height: 2.1;
     }
 
@@ -156,4 +156,8 @@
 
 @utility field {
     @apply block min-h-12 w-full rounded-md border border-slate-400 bg-white px-3 py-2 text-base text-ink focus:border-mat-600 focus:ring-2 focus:ring-mat-300 focus:outline-none aria-invalid:border-red-700 aria-invalid:ring-1 aria-invalid:ring-red-700;
+}
+
+@utility section {
+    @apply mx-auto max-w-6xl scroll-mt-4 px-4 py-14 md:py-20;
 }
