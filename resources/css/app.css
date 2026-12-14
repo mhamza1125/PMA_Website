@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+/* Self-hosted. The Urdu files are only downloaded on pages that contain Urdu letters. */
+@font-face {
+    font-family: 'Noto Nastaliq Urdu';
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/noto-nastaliq-urdu-arabic-400-normal.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+    font-family: 'Noto Nastaliq Urdu';
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/noto-nastaliq-urdu-arabic-700-normal.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+    font-family: 'Barlow';
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/barlow-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Barlow';
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/barlow-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Barlow Semi Condensed';
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/barlow-semi-condensed-latin-700-normal.woff2') format('woff2');
+}
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/tailwind.blade.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/*
+ * The look comes from the repair bench: the blue silicone mat with its printed
+ * grid and numbered screw trays, and amber kapton tape for the one action that matters.
+ */
+@theme {
+    --color-mat-50: #eef5fa;
+    --color-mat-100: #d6e7f2;
+    --color-mat-300: #8fbedb;
+    --color-mat-600: #11689c;
+    --color-mat-700: #0c5482;
+    --color-mat-900: #07334f;
+    --color-kapton-300: #ffd166;
+    --color-kapton-400: #f7b21b;
+    --color-kapton-500: #e39c00;
+    --color-ink: #14212b;
+    --color-ink-soft: #4a5b68;
+    --color-bench: #e9eef2;
+
+    --font-sans: 'Barlow', 'Noto Nastaliq Urdu', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Barlow Semi Condensed', 'Noto Nastaliq Urdu', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white font-sans text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display font-bold;
+        text-wrap: balance;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-kapton-500);
+        outline-offset: 2px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+}
+
+/*
+ * Nastaliq hangs far below and above the line. Every Tailwind text size carries
+ * its own line height, so the Urdu page overrides them all in one place.
+ */
+@layer utilities {
+    [lang='ur'] :is(p, li, dt, dd, a, span, label, summary, button, legend, td, th, figcaption, div) {
+        line-height: 2.1;
+    }
+
+    [lang='ur'] :is(h1, h2, h3) {
+        line-height: 1.95;
+    }
+
+    [lang='ur'] :is(input, select, textarea) {
+        line-height: 2;
+    }
+
+    /* Phone numbers, order numbers and prices read left to right inside Urdu text. */
+    .ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+}
+
+@utility mat {
+    background-color: var(--color-mat-700);
+    background-image:
+        linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* The printed ruler along the edge of the mat. */
+@utility mat-ruler {
+    background-image:
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.3) 0 1px, transparent 1px 8px);
+    background-size:
+        100% 12px,
+        100% 6px;
+    background-repeat: no-repeat;
+}
+
+@utility btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-kapton-400 px-6 py-2.5 text-center font-semibold text-ink shadow-[0_3px_0_var(--color-kapton-500)] transition hover:bg-kapton-300 active:translate-y-0.5 active:shadow-none disabled:cursor-wait disabled:opacity-60;
+}
+
+@utility btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-mat-300 bg-white px-4 py-2 text-center font-semibold text-mat-700 transition hover:bg-mat-50;
+}
+
+@utility field {
+    @apply block min-h-12 w-full rounded-md border border-slate-400 bg-white px-3 py-2 text-base text-ink focus:border-mat-600 focus:ring-2 focus:ring-mat-300 focus:outline-none aria-invalid:border-red-700 aria-invalid:ring-1 aria-invalid:ring-red-700;
+}

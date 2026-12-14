@@ -1,0 +1,37 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-CMjp4Lih.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/fonts/barlow-latin-400-normal.woff2": {
+    "file": "assets/barlow-latin-400-normal-qiz4-Cze.woff2",
+    "src": "resources/fonts/barlow-latin-400-normal.woff2"
+  },
+  "resources/fonts/barlow-latin-600-normal.woff2": {
+    "file": "assets/barlow-latin-600-normal-DILqtrty.woff2",
+    "src": "resources/fonts/barlow-latin-600-normal.woff2"
+  },
+  "resources/fonts/barlow-semi-condensed-latin-700-normal.woff2": {
+    "file": "assets/barlow-semi-condensed-latin-700-normal-BpqDG8I9.woff2",
+    "src": "resources/fonts/barlow-semi-condensed-latin-700-normal.woff2"
+  },
+  "resources/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2": {
+    "file": "assets/noto-nastaliq-urdu-arabic-400-normal-BVDOj1dq.woff2",
+    "src": "resources/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2"
+  },
+  "resources/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2": {
+    "file": "assets/noto-nastaliq-urdu-arabic-700-normal-CV4fHIsl.woff2",
+    "src": "resources/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-H3C1PL0b.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
