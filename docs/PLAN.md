@@ -11,7 +11,7 @@ A bilingual (Urdu/English) single-page site that sells one book with cash on del
 - [x] 3. Public page: all sections, bilingual draft content, RTL, video and gallery components
 - [x] 4. Order form: validation, totals, spam and duplicate protection, thank-you screen
 - [x] 5. Order tracking
-- [ ] 6. Confirmation email
+- [x] 6. Confirmation email
 - [ ] 7. Admin: auth, orders list, details, status, notes, WhatsApp button, settings
 - [ ] 8. Printing and CSV export
 - [ ] 9. Meta Pixel

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrderRequest;
+use App\Jobs\SendOrderConfirmation;
 use App\Models\Order;
 use App\Services\OrderLimiter;
 use App\Services\PlaceOrder;
@@ -57,6 +58,10 @@ class OrderController extends Controller
             $this->limiter->giveBack();
 
             throw $e;
+        }
+
+        if ($order->wasRecentlyCreated && $order->email) {
+            SendOrderConfirmation::dispatchAfterResponse($order);
         }
 
         return $this->thankYou($request, $order);
