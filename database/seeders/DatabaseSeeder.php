@@ -2,24 +2,22 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Enums\CancelReason;
+use App\Enums\OrderStatus;
+use App\Models\Order;
 use Illuminate\Database\Seeder;
 
+/**
+ * Sample orders for local development. Never run this on the live server.
+ */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach (OrderStatus::cases() as $status) {
+            Order::factory()->count(5)->status($status)->create([
+                'cancel_reason' => $status === OrderStatus::Cancelled ? CancelReason::NoAnswer : null,
+            ]);
+        }
     }
 }

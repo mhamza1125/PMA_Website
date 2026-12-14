@@ -7,7 +7,7 @@ A bilingual (Urdu/English) single-page site that sells one book with cash on del
 ## Milestones
 
 - [x] 1. Project setup: Laravel, Tailwind, Alpine, Vite, lang files, layout, base config, `.env.example`
-- [ ] 2. Database: orders, status history, settings, models, order number generator, phone normalizer
+- [x] 2. Database: orders, status history, settings, models, order number generator, phone normalizer
 - [ ] 3. Public page: all sections, bilingual draft content, RTL, video and gallery components
 - [ ] 4. Order form: validation, totals, spam and duplicate protection, thank-you screen
 - [ ] 5. Order tracking
