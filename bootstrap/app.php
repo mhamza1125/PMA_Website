@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
         $middleware->web(append: SetLocale::class);
+        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        $middleware->redirectUsersTo(fn () => route('admin.orders.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // The session ran out while a form was open. Bring the visitor back with what they typed.

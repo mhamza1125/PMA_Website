@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -45,6 +46,15 @@ class AppServiceProvider extends ServiceProvider
                 return Limit::perMinutes($limit['minutes'], $limit['max'])->by($subject);
             });
         }
+
+        RateLimiter::for('admin-login', function (Request $request) {
+            $tooMany = fn () => redirect()->route('admin.login')->withErrors(['email' => 'Too many attempts. Wait a minute and try again.']);
+
+            return [
+                Limit::perMinute(5)->by('account:'.Str::lower(is_string($request->input('email')) ? $request->input('email') : '').'|'.$request->ip())->response($tooMany),
+                Limit::perMinute(20)->by('ip:'.$request->ip())->response($tooMany),
+            ];
+        });
 
         RateLimiter::for('tracking', function (Request $request) {
             $limit = config('site.tracking_limit');

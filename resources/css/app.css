@@ -46,6 +46,9 @@
  * The look comes from the repair bench: the blue silicone mat with its printed
  * grid and numbered screw trays, and amber kapton tape for the one action that matters.
  */
+/* There is no dark theme. Without this, Laravel's pagination links follow the device. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --color-mat-50: #eef5fa;
     --color-mat-100: #d6e7f2;
@@ -160,4 +163,8 @@
 
 @utility section {
     @apply mx-auto max-w-6xl scroll-mt-4 px-4 py-14 md:py-20;
+}
+
+@utility field-sm {
+    @apply mt-1 block min-h-10 w-full rounded-md border border-slate-400 bg-white px-2 py-1.5 text-base;
 }

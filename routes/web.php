@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\TrackingController;
+use App\Http\Middleware\ForceEnglish;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -10,3 +12,26 @@ Route::post('/order', [OrderController::class, 'store'])->name('order.store');
 Route::get('/thank-you', [OrderController::class, 'show'])->name('order.thanks');
 Route::get('/track', [TrackingController::class, 'show'])->name('track');
 Route::post('/track', [TrackingController::class, 'find'])->middleware('throttle:tracking')->name('track.find');
+
+Route::prefix('admin')->name('admin.')->middleware(ForceEnglish::class)->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [Admin\LoginController::class, 'show'])->name('login');
+        Route::post('/login', [Admin\LoginController::class, 'store'])->middleware('throttle:admin-login');
+    });
+
+    Route::middleware(['auth', 'auth.session'])->group(function () {
+        Route::redirect('/', '/admin/orders');
+        Route::post('/logout', [Admin\LoginController::class, 'destroy'])->name('logout');
+
+        Route::get('/orders', [Admin\OrderController::class, 'index'])->name('orders.index');
+        Route::get('/orders/{order}', [Admin\OrderController::class, 'show'])->name('orders.show');
+        Route::patch('/orders/{order}/status', [Admin\OrderController::class, 'updateStatus'])->name('orders.status');
+        Route::patch('/orders/{order}/courier', [Admin\OrderController::class, 'updateCourier'])->name('orders.courier');
+        Route::post('/orders/{order}/notes', [Admin\OrderController::class, 'storeNote'])->name('orders.notes');
+
+        Route::get('/settings', [Admin\SettingsController::class, 'edit'])->name('settings');
+        Route::put('/settings', [Admin\SettingsController::class, 'update']);
+        Route::get('/password', [Admin\PasswordController::class, 'edit'])->name('password');
+        Route::put('/password', [Admin\PasswordController::class, 'update']);
+    });
+});

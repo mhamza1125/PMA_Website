@@ -1,4 +1,4 @@
-@props(['name', 'label', 'type' => 'text', 'hint' => null, 'optional' => false, 'ltr' => false])
+@props(['name', 'label', 'type' => 'text', 'hint' => null, 'optional' => false, 'ltr' => false, 'value' => null])
 
 @php
     $error = $errors->first($name);
@@ -29,7 +29,7 @@
     @elseif ($type === 'textarea')
         <textarea rows="3" {{ $control }}>{{ old($name) }}</textarea>
     @else
-        <input type="{{ $type }}" value="{{ old($name) }}" {{ $control }}>
+        <input type="{{ $type }}" @if ($type !== 'password') value="{{ $value ?? old($name) }}" @endif {{ $control }}>
     @endif
 
     @if ($error)

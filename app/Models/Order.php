@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\CancelReason;
 use App\Enums\OrderStatus;
+use App\Support\Contact;
 use App\Support\Money;
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -67,6 +68,11 @@ class Order extends Model
         return $this->hasMany(self::class, 'duplicate_of_id');
     }
 
+    public function getRouteKeyName(): string
+    {
+        return 'order_number';
+    }
+
     public function formattedTotal(?string $locale = null): string
     {
         return Money::format($this->total, $locale);
@@ -75,6 +81,19 @@ class Order extends Model
     public function fullAddress(): string
     {
         return implode(', ', array_filter([$this->address, $this->landmark, $this->area, $this->city]));
+    }
+
+    /** Opens a WhatsApp chat with the buyer, with the confirmation message in Urdu typed in. */
+    public function whatsappConfirmationUrl(): string
+    {
+        return Contact::whatsappLink($this->whatsapp ?? $this->phone, __('whatsapp.confirmation', [
+            'name' => $this->name,
+            'title' => __('book.title', [], 'ur'),
+            'number' => $this->order_number,
+            'quantity' => $this->quantity,
+            'total' => $this->formattedTotal('ur'),
+            'address' => $this->fullAddress(),
+        ], 'ur'));
     }
 
     /**
