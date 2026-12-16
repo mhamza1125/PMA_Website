@@ -137,3 +137,6 @@ Choices the brief left open. Each is the simplest standard option.
 23. **The share picture exists per language** (`share-ur.jpg`, `share-en.jpg`), made from a page in the project and exported as a screenshot. It has no price on it, so it never shows an old price.
 24. **Errors are shown beside each field in the page's language** while filling in the form. The server still checks everything, and without JavaScript the browser's own checks work.
 
+25. **The header links scroll to the sections of the one page** rather than splitting it into several pages: buyers from an ad stay on the page that has the order form. Tracking has its own page, linked from the header and footer.
+26. **Topics, inside pages and videos are sliders** (swipe or arrows) to keep the page short; on wide screens the topics show as a compact grid of nine.
+27. **The admin panel has a sidebar** and the order list starts with four cards for the work that is waiting (to confirm, to send, with the courier). Other statuses, dates and slips are in the status list and "More filters".

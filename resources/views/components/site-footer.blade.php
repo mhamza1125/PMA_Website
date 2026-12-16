@@ -23,9 +23,20 @@
                 </div>
             </dl>
         </div>
-        <div class="max-w-prose border-t border-leaf pt-6 lg:col-span-5">
+        <div class="lg:col-span-5">
+            <nav aria-labelledby="footer-links" class="border-t border-leaf pt-6">
+                <h2 id="footer-links" class="title-3">{{ __('common.links_title') }}</h2>
+                <ul class="mt-2 grid grid-cols-2 gap-x-6">
+                    @foreach (['topics' => '#topics', 'gallery' => '#gallery', 'how' => '#how', 'faq' => '#faq'] as $key => $hash)
+                        <li><a href="{{ request()->routeIs('home') ? '' : route('home') }}{{ $hash }}" class="inline-flex min-h-12 items-center hover:underline">{{ __("common.nav.{$key}") }}</a></li>
+                    @endforeach
+                    <li><a href="{{ route('track') }}" class="inline-flex min-h-12 items-center font-semibold hover:underline">{{ __('common.track_order') }}</a></li>
+                </ul>
+            </nav>
+        <div class="mt-8 max-w-prose border-t border-leaf pt-6">
             <h2 class="title-3">{{ __('common.footer.privacy_title') }}</h2>
             <p class="small mt-2">{{ __('common.footer.privacy') }}</p>
+        </div>
         </div>
     </div>
 </footer>

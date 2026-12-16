@@ -2,10 +2,12 @@
     <div class="wrap">
         <x-section-heading :title="__('home.videos.title')" :intro="__('home.videos.intro')" />
 
-        <div class="mt-10 grid gap-8 md:grid-cols-3 lg:mt-16">
+        <x-slider :label="__('home.videos.title')" class="mt-10 lg:mt-14">
             @foreach (config('site.videos') as $video)
-                <x-video :youtube-id="$video['youtube_id']" :title="__('home.videos.titles.'.$video['key'])" />
+                <li class="w-[80vw] max-w-96 shrink-0 snap-start md:w-[calc((100%-3rem)/3)] md:max-w-none">
+                    <x-video :youtube-id="$video['youtube_id']" :title="__('home.videos.titles.'.$video['key'])" />
+                </li>
             @endforeach
-        </div>
+        </x-slider>
     </div>
 </section>

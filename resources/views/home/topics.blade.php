@@ -2,16 +2,17 @@
     <div class="wrap">
         <x-section-heading :title="__('home.topics.title')" :intro="__('home.topics.intro')" />
 
-        <ol class="mt-10 grid gap-x-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-8">
+        {{-- A slider on phones and tablets, a compact grid of nine on wide screens. --}}
+        <x-slider :label="__('home.topics.title')" class="mt-10 lg:mt-14" track="lg:grid lg:grid-cols-3 lg:overflow-visible" controls="lg:hidden">
             @foreach (__('home.topics.items') as [$topic, $detail])
-                <li class="fade-in flex gap-5 border-t border-line py-6 lg:block lg:pb-8">
-                    <span class="numeral w-14 shrink-0 font-display text-[40px] leading-none font-extrabold tabular-nums lg:text-[56px]" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
-                    <div class="lg:mt-6">
+                <li class="w-[80vw] max-w-80 shrink-0 snap-start rounded-card border border-line bg-paper p-6 lg:flex lg:w-auto lg:max-w-none lg:gap-5">
+                    <span class="numeral block font-display text-[40px] leading-none font-extrabold tabular-nums" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
+                    <div class="mt-4 lg:mt-0">
                         <h3 class="title-3">{{ $topic }}</h3>
-                        <p class="mt-1 lg:mt-2 lg:pe-6">{{ $detail }}</p>
+                        <p class="small mt-2">{{ $detail }}</p>
                     </div>
                 </li>
             @endforeach
-        </ol>
+        </x-slider>
     </div>
 </section>

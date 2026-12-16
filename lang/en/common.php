@@ -13,6 +13,19 @@ return [
     'close' => 'Close',
     'page_expired' => 'The page was open for a long time, so we refreshed it. Please check your details and send the form again.',
 
+    'nav' => [
+        'topics' => 'Topics',
+        'gallery' => 'Look inside',
+        'videos' => 'Videos',
+        'how' => 'How to order',
+        'faq' => 'Questions',
+        'track' => 'Track order',
+    ],
+    'sections' => 'Sections of this page',
+    'menu' => 'Menu',
+    'previous' => 'Previous',
+    'next' => 'Next',
+    'links_title' => 'On this site',
     'phone_label' => 'Phone',
     'address_label' => 'Address',
 

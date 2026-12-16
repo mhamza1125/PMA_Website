@@ -19,12 +19,12 @@ class HomePageTest extends TestCase
             $this->get("/?lang={$locale}")->assertOk()->assertSeeInOrder([
                 __('home.hero.headline'),
                 __('home.topics.title'),
-                __('home.videos.title'),
                 __('home.gallery.title'),
+                __('home.videos.title'),
                 __('home.how.title'),
-                __('home.faq.title'),
                 __('order.title'),
-                __('tracking.title'),
+                __('home.faq.title'),
+                __('common.track_order'),
                 __('common.footer.privacy_title'),
             ]);
         }

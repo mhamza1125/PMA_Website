@@ -110,4 +110,40 @@ Alpine.data('orderForm', (form) => ({
     },
 }));
 
+/** The header: the phone menu, and the link of the section being read is marked. */
+Alpine.data('siteNav', () => ({
+    open: false,
+    current: '',
+    init() {
+        const observer = new IntersectionObserver(
+            (entries) => entries.forEach((entry) => entry.isIntersecting && (this.current = entry.target.id)),
+            { rootMargin: '-40% 0px -55% 0px' },
+        );
+
+        new Set([...this.$root.querySelectorAll('a[href^="#"]')].map((link) => link.hash.slice(1)))
+            .forEach((id) => document.getElementById(id) && observer.observe(document.getElementById(id)));
+    },
+}));
+
+/** A row of cards that slides sideways. Works the same way round in Urdu. */
+Alpine.data('slider', () => ({
+    start: true,
+    end: true,
+    init() {
+        new ResizeObserver(() => this.update()).observe(this.$refs.track);
+    },
+    update() {
+        const track = this.$refs.track;
+        const offset = Math.abs(track.scrollLeft);
+        this.start = offset < 8;
+        this.end = offset + track.clientWidth >= track.scrollWidth - 8;
+    },
+    move(step) {
+        const track = this.$refs.track;
+        const direction = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollBy({ left: direction * step * track.clientWidth * 0.85, behavior: smooth ? 'smooth' : 'auto' });
+    },
+}));
+
 Alpine.start();

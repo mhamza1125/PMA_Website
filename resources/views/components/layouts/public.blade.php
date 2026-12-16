@@ -52,19 +52,54 @@
 <body class="site">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">{{ __('common.skip') }}</a>
 
-    <header class="sticky top-0 z-30 border-b border-line bg-white">
-        <div class="wrap flex h-16 items-center justify-between gap-4">
-            <a href="{{ route('home') }}" class="flex min-h-12 min-w-0 items-center gap-3 font-semibold">
+    @php
+        // On the book page the links only scroll; elsewhere they lead back to it.
+        $home = request()->routeIs('home') ? '' : route('home');
+        $links = [
+            'topics' => "{$home}#topics",
+            'gallery' => "{$home}#gallery",
+            'videos' => "{$home}#videos",
+            'how' => "{$home}#how",
+            'faq' => "{$home}#faq",
+            'track' => route('track'),
+        ];
+        $other = collect(config('site.locales'))->except($locale);
+    @endphp
+
+    <header x-data="siteNav" x-on:keydown.escape="open = false" class="sticky top-0 z-30 border-b border-line bg-white">
+        <div class="wrap flex h-16 items-center gap-2">
+            <a href="{{ $home ?: '#main' }}" class="me-auto flex min-h-12 min-w-0 items-center gap-3 font-semibold xl:me-0">
                 <img src="{{ asset('images/logo.svg') }}" alt="" width="40" height="40" class="size-10 shrink-0">
                 <span class="truncate text-[17px]">{{ $book['business'] }}</span>
             </a>
-            <nav aria-label="{{ __('common.language') }}" class="flex shrink-0">
-                @foreach (config('site.locales') as $code => $language)
-                    <a href="{{ request()->fullUrlWithQuery(['lang' => $code]) }}" lang="{{ $code }}" hreflang="{{ $code }}"
-                        @if ($code === $locale) aria-current="true" @endif
-                        class="grid h-12 min-w-12 place-items-center border-b-2 border-transparent px-3 text-base hover:border-line aria-[current]:border-leaf aria-[current]:font-semibold">{{ $language['name'] }}</a>
-                @endforeach
+
+            <nav aria-label="{{ __('common.sections') }}" class="mx-auto hidden h-full xl:flex">
+                <x-site-nav-links :links="$links" item="grid h-full place-items-center border-b-2 border-transparent px-3 text-base hover:border-line aria-[current]:border-leaf aria-[current]:font-semibold" />
             </nav>
+
+            @foreach ($other as $code => $language)
+                <a href="{{ request()->fullUrlWithQuery(['lang' => $code]) }}" lang="{{ $code }}" hreflang="{{ $code }}"
+                    class="grid h-12 min-w-12 shrink-0 place-items-center rounded-control px-3 text-base hover:bg-paper">{{ $language['name'] }}</a>
+            @endforeach
+
+            <a href="{{ $home }}#order" class="btn-order hidden min-h-12 shrink-0 px-6 text-base sm:inline-flex">{{ __('common.order_now') }}</a>
+
+            <button type="button" x-on:click="open = ! open" x-bind:aria-expanded="open.toString()" aria-controls="site-menu" aria-label="{{ __('common.menu') }}"
+                class="grid size-12 shrink-0 cursor-pointer place-items-center rounded-control hover:bg-paper xl:hidden">
+                <svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path x-show="! open" d="M4 7h16M4 12h16M4 17h16" />
+                    <path x-show="open" x-cloak d="M6 6l12 12M18 6 6 18" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="site-menu" x-show="open" x-cloak x-transition.opacity class="absolute inset-x-0 top-full border-b border-line bg-white xl:hidden">
+            <nav aria-label="{{ __('common.sections') }}" class="wrap grid py-2">
+                <x-site-nav-links :links="$links" item="flex min-h-14 items-center border-b border-line text-lg last:border-0 aria-[current]:font-semibold" />
+            </nav>
+            <div class="wrap pb-4 sm:hidden">
+                <a href="{{ $home }}#order" x-on:click="open = false" class="btn-order w-full">{{ __('common.order_now') }}</a>
+            </div>
         </div>
     </header>
 

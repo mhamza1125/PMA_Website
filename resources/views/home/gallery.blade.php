@@ -8,31 +8,32 @@
 
 <section id="gallery" class="section" x-data="{ picture: {} }">
     <div class="wrap">
-        <x-section-heading :title="__('home.gallery.title')" :intro="config('site.sample_pictures') ? __('home.gallery.sample_note') : null" />
+        <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+            <x-section-heading :title="__('home.gallery.title')" :intro="config('site.sample_pictures') ? __('home.gallery.sample_note') : null" />
+            <dl class="flex flex-wrap gap-x-10 gap-y-3">
+                @foreach (__('home.gallery.facts') as $fact => $label)
+                    <div>
+                        <dt class="small">{{ $label }}</dt>
+                        <dd class="font-semibold">{{ $book[$fact] }}</dd>
+                    </div>
+                @endforeach
+            </dl>
+        </div>
 
-        <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-4">
-            @foreach (__('home.gallery.facts') as $fact => $label)
-                <div>
-                    <dt class="small">{{ $label }}</dt>
-                    <dd class="font-semibold">{{ $book[$fact] }}</dd>
-                </div>
-            @endforeach
-        </dl>
-
-        <ul class="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
+        <x-slider :label="__('home.gallery.title')" class="mt-10 lg:mt-14">
             @foreach ($pictures as $picture)
-                <li class="fade-in w-[68vw] max-w-72 shrink-0 snap-start md:w-auto md:max-w-none">
+                <li class="w-[56vw] max-w-60 shrink-0 snap-start md:w-[calc((100%-4.5rem)/4)] md:max-w-none lg:w-[calc((100%-6rem)/5)]">
                     <button type="button" class="relative block w-full cursor-zoom-in overflow-hidden rounded-card border border-line focus-visible:-outline-offset-4" aria-label="{{ __('home.gallery.open', ['caption' => $picture['caption']]) }}"
                         x-on:click="picture = @js($picture); $refs.viewer.showModal()">
-                        <x-picture :name="$picture['name']" sizes="(min-width: 78rem) 380px, (min-width: 48rem) 30vw, min(68vw, 288px)" />
+                        <x-picture :name="$picture['name']" sizes="(min-width: 78rem) 230px, (min-width: 64rem) 18vw, (min-width: 48rem) 23vw, min(56vw, 240px)" />
                         @if (config('site.sample_pictures'))
                             <span class="small absolute start-3 bottom-3 rounded-full border border-line bg-white px-3">{{ __('home.gallery.sample') }}</span>
                         @endif
                     </button>
-                    <p class="mt-3">{{ $picture['caption'] }}</p>
+                    <p class="small mt-3">{{ $picture['caption'] }}</p>
                 </li>
             @endforeach
-        </ul>
+        </x-slider>
     </div>
 
     <dialog x-ref="viewer" x-on:click="$refs.viewer.close()" x-bind:aria-label="picture.caption" class="on-dark m-auto max-h-dvh max-w-full bg-transparent backdrop:bg-forest/95">
