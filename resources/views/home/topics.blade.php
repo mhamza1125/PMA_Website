@@ -1,15 +1,14 @@
-<section id="topics" class="bg-bench">
-    <div class="section">
+<section id="topics" class="section">
+    <div class="wrap">
         <x-section-heading :title="__('home.topics.title')" :intro="__('home.topics.intro')" />
 
-        {{-- Laid out like the numbered screw trays on a repair mat, in the order of a real repair. --}}
-        <ol class="mt-8 grid gap-px overflow-hidden rounded-xl border-4 border-mat-700 bg-mat-700 sm:grid-cols-2 lg:grid-cols-3">
+        <ol class="mt-10 grid gap-x-8 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-8">
             @foreach (__('home.topics.items') as [$topic, $detail])
-                <li class="flex gap-4 bg-white p-5">
-                    <span class="ltr grid size-9 shrink-0 place-items-center rounded bg-mat-100 font-display text-lg font-bold text-mat-700" aria-hidden="true">{{ $loop->iteration }}</span>
-                    <div>
-                        <h3 class="text-lg">{{ $topic }}</h3>
-                        <p class="mt-1 text-ink-soft">{{ $detail }}</p>
+                <li class="fade-in flex gap-5 border-t border-line py-6 lg:block lg:pb-8">
+                    <span class="numeral w-14 shrink-0 font-display text-[40px] leading-none font-extrabold tabular-nums lg:text-[56px]" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
+                    <div class="lg:mt-6">
+                        <h3 class="title-3">{{ $topic }}</h3>
+                        <p class="mt-1 lg:mt-2 lg:pe-6">{{ $detail }}</p>
                     </div>
                 </li>
             @endforeach

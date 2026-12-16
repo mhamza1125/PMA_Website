@@ -11,7 +11,7 @@
 @endphp
 
 <x-layouts.admin :title="$order->order_number">
-    <a href="{{ route('admin.orders.index') }}" class="text-mat-600 underline underline-offset-4">All orders</a>
+    <a href="{{ route('admin.orders.index') }}" class="text-forest underline underline-offset-4">All orders</a>
 
     <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <h1 class="text-3xl">{{ $order->order_number }}</h1>
@@ -19,14 +19,14 @@
         @if ($order->cancel_reason)
             <span>{{ $order->cancel_reason->label() }}</span>
         @endif
-        <span class="text-ink-soft">{{ $order->created_at->local() }}</span>
+        <span class="text-forest/80">{{ $order->created_at->local() }}</span>
     </div>
 
     @if ($order->duplicateOf || $order->duplicates->isNotEmpty())
         <p class="mt-4 rounded-md border-s-4 border-red-700 bg-red-50 p-4">
             Possible duplicate. The same phone number also placed
             @foreach (collect([$order->duplicateOf])->filter()->concat($order->duplicates) as $other)
-                <a href="{{ route('admin.orders.show', $other) }}" class="font-semibold text-mat-600 underline">{{ $other->order_number }}</a>
+                <a href="{{ route('admin.orders.show', $other) }}" class="font-semibold text-forest underline">{{ $other->order_number }}</a>
                 ({{ Str::lcfirst($other->status->label()) }}){{ $loop->last ? '.' : ',' }}
             @endforeach
         </p>
@@ -40,7 +40,7 @@
                     <a href="tel:+{{ $order->phone }}" class="btn-secondary">Call {{ PhoneNumber::display($order->phone) }}</a>
                     <a href="{{ $order->whatsappConfirmationUrl() }}" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center rounded-md bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800">WhatsApp confirmation message</a>
                 </div>
-                <dl class="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr] [&_dt]:text-ink-soft">
+                <dl class="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr] [&_dt]:text-forest/80">
                     @foreach ([
                         'Name' => $order->name,
                         'Mobile' => PhoneNumber::display($order->phone),
@@ -65,7 +65,7 @@
 
             <section class="{{ $card }}">
                 <h2 class="text-xl">Internal notes</h2>
-                <p class="text-sm text-ink-soft">Only you can see these.</p>
+                <p class="text-sm text-forest/80">Only you can see these.</p>
                 <form method="post" action="{{ route('admin.orders.notes', $order) }}" class="mt-3 space-y-3">
                     @csrf
                     <x-field name="body" type="textarea" label="New note" maxlength="2000" dir="auto" />
@@ -75,7 +75,7 @@
                     @foreach ($order->internalNotes as $note)
                         <li class="py-3">
                             <p dir="auto" class="text-left break-words whitespace-pre-line">{{ $note->body }}</p>
-                            <p class="text-sm text-ink-soft">{{ $note->created_at->local() }}</p>
+                            <p class="text-sm text-forest/80">{{ $note->created_at->local() }}</p>
                         </li>
                     @endforeach
                 </ul>
@@ -117,7 +117,7 @@
 
             <section class="{{ $card }}">
                 <h2 class="text-xl">Courier</h2>
-                <p class="text-sm text-ink-soft">The buyer sees this on the tracking page.</p>
+                <p class="text-sm text-forest/80">The buyer sees this on the tracking page.</p>
                 <form method="post" action="{{ route('admin.orders.courier', $order) }}" class="mt-3 space-y-3">
                     @csrf
                     @method('patch')
@@ -138,7 +138,7 @@
                                     ({{ Str::lcfirst($change->cancel_reason->label()) }})
                                 @endif
                             </p>
-                            <p class="text-sm text-ink-soft">{{ $change->created_at->local() }}</p>
+                            <p class="text-sm text-forest/80">{{ $change->created_at->local() }}</p>
                         </li>
                     @endforeach
                 </ol>

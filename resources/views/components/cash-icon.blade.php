@@ -1,0 +1,1 @@
+<svg viewBox="0 0 24 24" {{ $attributes->class('size-6 shrink-0') }} fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="2.75" /><path d="M5.500 9.500v.01M18.500 14.500v.01" stroke-width="2.25" stroke-linecap="round" /></svg>

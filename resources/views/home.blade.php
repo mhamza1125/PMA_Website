@@ -1,4 +1,4 @@
-<x-layouts.public>
+<x-layouts.public order-bar>
     @include('home.hero')
     @include('home.topics')
     @include('home.videos')

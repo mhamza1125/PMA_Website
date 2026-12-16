@@ -10,13 +10,13 @@
     <title>{{ __("errors.{$kind}.title", [], 'ur') }}</title>
     @vite('resources/css/app.css')
 </head>
-<body class="bg-bench">
+<body class="site bg-paper">
     <main class="mx-auto max-w-lg space-y-6 px-4 py-12">
         @foreach (config('site.locales') as $locale => $language)
-            <section lang="{{ $locale }}" dir="{{ $language['dir'] }}" class="rounded-xl bg-white p-6 shadow-sm">
-                <h1 class="text-2xl">{{ __("errors.{$kind}.title", [], $locale) }}</h1>
+            <section lang="{{ $locale }}" dir="{{ $language['dir'] }}" class="rounded-card border border-line bg-white p-6">
+                <h1 class="title-2">{{ __("errors.{$kind}.title", [], $locale) }}</h1>
                 <p class="mt-2">{{ __("errors.{$kind}.text", [], $locale) }}</p>
-                <a href="{{ url('/?lang='.$locale) }}" class="mt-4 inline-block text-mat-600 underline underline-offset-4">{{ __('common.back_home', [], $locale) }}</a>
+                <a href="{{ url('/?lang='.$locale) }}" class="mt-4 inline-block link">{{ __('common.back_home', [], $locale) }}</a>
             </section>
         @endforeach
         <x-contact-links />

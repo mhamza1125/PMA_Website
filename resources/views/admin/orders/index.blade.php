@@ -6,7 +6,7 @@
     <h1 class="text-2xl">Orders</h1>
 
     <nav class="mt-4 flex flex-wrap gap-2" aria-label="Orders by status">
-        @php($tab = 'rounded-md bg-white px-3 py-2 shadow-sm hover:bg-mat-50 aria-[current]:bg-mat-700 aria-[current]:text-white')
+        @php($tab = 'rounded-md bg-white px-3 py-2 shadow-sm hover:bg-mint/50 aria-[current]:bg-forest aria-[current]:text-white')
         <a href="{{ route('admin.orders.index') }}" class="{{ $tab }}" @if (! $filter->status) aria-current="true" @endif>All <strong>{{ number_format($counts->sum()) }}</strong></a>
         @foreach (OrderStatus::cases() as $status)
             <a href="{{ route('admin.orders.index', ['status' => $status->value]) }}" class="{{ $tab }}" @if ($filter->status === $status) aria-current="true" @endif>{{ $status->label() }} <strong>{{ number_format($counts[$status->value] ?? 0) }}</strong></a>
@@ -35,18 +35,18 @@
             </select>
         </label>
         <label class="flex min-h-10 items-center gap-2 text-sm">
-            <input type="checkbox" name="duplicates" value="1" @checked($filter->duplicates) class="size-5 accent-mat-600"> Duplicates only
+            <input type="checkbox" name="duplicates" value="1" @checked($filter->duplicates) class="size-5 accent-forest"> Duplicates only
         </label>
         <div class="flex gap-2">
             <button class="btn-secondary min-h-10 py-1.5">Search</button>
             @if ($filter->parameters())
-                <a href="{{ route('admin.orders.index') }}" class="grid min-h-10 place-items-center px-2 text-mat-600 underline">Clear</a>
+                <a href="{{ route('admin.orders.index') }}" class="grid min-h-10 place-items-center px-2 text-forest underline">Clear</a>
             @endif
         </div>
     </form>
 
     @if ($orders->isEmpty())
-        <p class="mt-6 rounded-xl bg-white p-8 text-center text-ink-soft">
+        <p class="mt-6 rounded-xl bg-white p-8 text-center text-forest/80">
             {{ $filter->parameters() ? 'No orders match this search. Change or clear the filters.' : 'No orders yet. New orders appear here as soon as they are placed.' }}
         </p>
     @else
@@ -69,9 +69,9 @@
 
         <div class="mt-4 overflow-x-auto rounded-xl bg-white shadow-sm">
             <table class="w-full text-start">
-                <thead class="border-b border-slate-300 text-sm text-ink-soft">
+                <thead class="border-b border-slate-300 text-sm text-forest/80">
                     <tr class="*:px-3 *:py-2 *:text-start *:font-normal">
-                        <th><input type="checkbox" aria-label="Select all orders on this page" class="size-5 accent-mat-600" x-data
+                        <th><input type="checkbox" aria-label="Select all orders on this page" class="size-5 accent-forest" x-data
                             x-on:click="document.querySelectorAll('[name=\'orders[]\']').forEach((box) => (box.checked = $el.checked))"></th>
                         <th>Order</th>
                         <th>Buyer</th>
@@ -84,16 +84,16 @@
                 </thead>
                 <tbody class="divide-y divide-slate-200">
                     @foreach ($orders as $order)
-                        <tr class="align-top *:px-3 *:py-3 hover:bg-mat-50">
-                            <td><input type="checkbox" name="orders[]" value="{{ $order->id }}" form="print-selected" aria-label="Select {{ $order->order_number }}" class="size-5 accent-mat-600"></td>
+                        <tr class="align-top *:px-3 *:py-3 hover:bg-mint/50">
+                            <td><input type="checkbox" name="orders[]" value="{{ $order->id }}" form="print-selected" aria-label="Select {{ $order->order_number }}" class="size-5 accent-forest"></td>
                             <td class="whitespace-nowrap">
-                                <a href="{{ route('admin.orders.show', $order) }}" class="font-semibold text-mat-600 underline underline-offset-2">{{ $order->order_number }}</a>
-                                <span class="block text-sm text-ink-soft">{{ $order->created_at->local('j M, g:i a') }}</span>
+                                <a href="{{ route('admin.orders.show', $order) }}" class="font-semibold text-forest underline underline-offset-2">{{ $order->order_number }}</a>
+                                <span class="block text-sm text-forest/80">{{ $order->created_at->local('j M, g:i a') }}</span>
                                 <span class="md:hidden"><x-status-badge :status="$order->status" /></span>
                             </td>
                             <td>
                                 <span dir="auto">{{ $order->name }}</span>
-                                <a href="tel:+{{ $order->phone }}" class="block text-sm whitespace-nowrap text-ink-soft">{{ PhoneNumber::display($order->phone) }}</a>
+                                <a href="tel:+{{ $order->phone }}" class="block text-sm whitespace-nowrap text-forest/80">{{ PhoneNumber::display($order->phone) }}</a>
                             </td>
                             <td dir="auto">{{ $order->city }}</td>
                             <td>{{ $order->quantity }}</td>

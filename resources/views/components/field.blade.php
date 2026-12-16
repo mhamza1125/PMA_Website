@@ -3,7 +3,7 @@
 @php
     $error = $errors->first($name);
     $describedBy = trim(($hint ? "{$name}-hint " : '').($error ? "{$name}-error" : ''));
-    $control = $attributes->class(['field mt-1.5', 'text-left' => $ltr])->merge([
+    $control = $attributes->class(['field mt-2', 'text-left' => $ltr])->merge([
         'id' => $name,
         'name' => $name,
         'required' => ! $optional,
@@ -17,11 +17,11 @@
     <label for="{{ $name }}" class="font-semibold">
         {{ $label }}
         @if ($optional)
-            <span class="font-normal text-ink-soft">({{ __('order.optional') }})</span>
+            <span class="font-normal">({{ __('order.optional') }})</span>
         @endif
     </label>
     @if ($hint)
-        <p id="{{ $name }}-hint" class="text-sm text-ink-soft">{{ $hint }}</p>
+        <p id="{{ $name }}-hint" class="text-[15px] leading-6">{{ $hint }}</p>
     @endif
 
     @if ($type === 'select')
@@ -33,6 +33,6 @@
     @endif
 
     @if ($error)
-        <p id="{{ $name }}-error" class="mt-1 font-semibold text-red-700">{{ $error }}</p>
+        <p id="{{ $name }}-error" class="mt-2 font-semibold text-danger">{{ $error }}</p>
     @endif
 </div>

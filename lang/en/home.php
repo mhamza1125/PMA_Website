@@ -11,25 +11,25 @@ return [
         'line' => ':title takes you from opening your first phone to finding the fault and fixing it, one clear step at a time.',
         'image_alt' => 'Cover of the book :title',
         'price_label' => 'Price',
-        'delivery_fixed' => '+ :charge delivery, anywhere in Pakistan',
-        'delivery_free' => 'Free delivery anywhere in Pakistan',
+        'delivery_fixed' => '+ :charge delivery',
+        'delivery_free' => 'Free delivery',
+        'total' => 'Total :total, pay on delivery',
         'cod' => 'No advance payment. Pay cash when the book reaches you.',
-        'facts' => ['author' => 'Author', 'pages' => 'Pages', 'language' => 'Language'],
     ],
 
     'topics' => [
         'title' => 'What you will learn',
         'intro' => 'The chapters follow the order of a real repair, from setting up your table to handing back a working phone.',
         'items' => [
-            ['[TOPIC 1: Tools and work table]', 'Which tools you need to begin, which can wait, and how to set up a safe place to work.'],
-            ['[TOPIC 2: Parts of a phone]', 'What each part inside an Android phone does and how the parts connect.'],
-            ['[TOPIC 3: Opening and closing]', 'How to open a phone without breaking the glass, clips or cables, and close it properly.'],
-            ['[TOPIC 4: Screen and touch]', 'How to tell a glass, touch or display fault apart, and how to replace the screen.'],
-            ['[TOPIC 5: Battery and charging]', 'What to check when a phone will not charge, drains fast or gets hot.'],
-            ['[TOPIC 6: Speaker, mic and camera]', 'Simple tests and replacements for sound, calls and cameras.'],
-            ['[TOPIC 7: Using a multimeter]', 'How to measure voltage and continuity to find a fault instead of guessing.'],
-            ['[TOPIC 8: Software problems]', 'What to do when a phone hangs, restarts or stays on the logo.'],
-            ['[TOPIC 9: Water damage]', 'The right first steps when a phone has been in water, and the mistakes that make it worse.'],
+            ['Tools and work table', 'Which tools you need to begin, which can wait, and how to set up a safe place to work.'],
+            ['Parts of a phone', 'What each part inside an Android phone does and how the parts connect.'],
+            ['Opening and closing', 'How to open a phone without breaking the glass, clips or cables, and close it properly.'],
+            ['Screen and touch', 'How to tell a glass, touch or display fault apart, and how to replace the screen.'],
+            ['Battery and charging', 'What to check when a phone will not charge, drains fast or gets hot.'],
+            ['Speaker, mic and camera', 'Simple tests and replacements for sound, calls and cameras.'],
+            ['Using a multimeter', 'How to measure voltage and continuity to find a fault instead of guessing.'],
+            ['Software problems', 'What to do when a phone hangs, restarts or stays on the logo.'],
+            ['Water damage', 'The right first steps when a phone has been in water, and the mistakes that make it worse.'],
         ],
     ],
 
@@ -47,6 +47,9 @@ return [
 
     'gallery' => [
         'title' => 'Look inside the book',
+        'sample' => 'Sample',
+        'sample_note' => 'These are sample drawings. Photos of the real book will be here.',
+        'facts' => ['author' => 'Author', 'pages' => 'Pages', 'language' => 'Language'],
         'open' => 'Enlarge picture: :caption',
         'captions' => [
             'cover' => 'Front cover',

@@ -1,7 +1,10 @@
 @use('App\Support\Money')
 
-{{-- Phones only: keeps the order button within reach until the form is on screen. --}}
-<div x-data="orderBar('hero-order', 'order')" x-show="shown" x-cloak class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-slate-300 bg-white px-4 py-2.5 shadow-[0_-4px_16px_rgb(0_0_0/0.12)] md:hidden">
-    <strong class="font-display text-2xl">{{ Money::format($pricing->unitPrice) }}</strong>
-    <a href="#order" class="btn-primary grow">{{ __('common.order_now') }}</a>
+{{-- Phones only: keeps the order button within reach between the hero and the form. --}}
+<div x-data="orderBar('hero', 'order')" x-show="shown" x-cloak x-transition.opacity class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-line bg-white px-4 py-2 md:hidden">
+    <p class="text-[15px] leading-6">
+        <strong class="numeral block text-xl font-semibold tabular-nums">{{ Money::format($pricing->total(1)) }}</strong>
+        {{ __('common.pay_on_delivery') }}
+    </p>
+    <a href="#order" class="btn-order min-h-12 px-6">{{ __('common.order_now') }}</a>
 </div>

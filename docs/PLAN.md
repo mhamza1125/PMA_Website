@@ -129,3 +129,11 @@ Choices the brief left open. Each is the simplest standard option.
 15. **CSV cells that start with `=`, `+`, `-` or `@` get a leading apostrophe**, so Excel cannot run text typed by a buyer as a formula.
 16. **Fonts are stored in `resources/fonts`** rather than installed through npm, so the build gives the same result on every computer.
 17. **Laravel Pint stays at 1.30**, the last version for PHP 8.2. Composer reports an advisory for it (GHSA-x3fj-vxgr-g763) that is only fixed in a version for PHP 8.3. It is a development tool and is not installed on the server.
+18. **The fonts of the redesign are the Google Fonts asked for (Bricolage Grotesque, Inter, Noto Nastaliq Urdu) but served from this site**, as the first brief required, which also saves a connection on slow data. The Urdu files hold only Urdu letters. Urdu pages do not load the Latin heading font, and English pages load a 1 KB file for the word "اردو" instead of the whole Urdu font.
+19. **Fonts are requested together at the start** (preload). Each font that arrives late makes a slow phone lay out the page again; Nastaliq makes that expensive.
+20. **Urdu headings are smaller than the Latin sizes** (h1 33 / 54 px, h2 26 / 38 px) because Nastaliq needs a line height of 2.2 and is much taller at the same size.
+21. **Lime is reserved for ordering**: the order buttons and the total. Play buttons are white, the tracking button is an outline, and admin buttons are dark green.
+22. **Pictures are published by `php artisan site:images`** as AVIF and WebP in three widths, from originals in `resources/images`, without a new package.
+23. **The share picture exists per language** (`share-ur.jpg`, `share-en.jpg`), made from a page in the project and exported as a screenshot. It has no price on it, so it never shows an old price.
+24. **Errors are shown beside each field in the page's language** while filling in the form. The server still checks everything, and without JavaScript the browser's own checks work.
+

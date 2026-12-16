@@ -1,8 +1,8 @@
 @props(['title', 'intro' => null])
 
-<div class="max-w-2xl">
-    <h2 class="text-3xl sm:text-4xl">{{ $title }}</h2>
+<div {{ $attributes->class('max-w-2xl') }}>
+    <h2 class="title-2">{{ $title }}</h2>
     @if ($intro)
-        <p class="mt-2 text-lg text-ink-soft">{{ $intro }}</p>
+        <p class="mt-4">{{ $intro }}</p>
     @endif
 </div>

@@ -1,17 +1,31 @@
+@props(['orderBar' => false])
+@use('App\Support\Contact')
 
-<footer id="contact" class="bg-mat-900 pb-28 text-mat-100 md:pb-10">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 pt-10 md:grid-cols-2">
-        <div>
-            <p class="flex items-center gap-3 font-display text-xl font-bold text-white">
-                <img src="{{ asset('images/logo.svg') }}" alt="" width="48" height="48" class="size-12">
+<footer id="contact" @class(['on-dark bg-forest pt-16 text-white lg:pt-24', $orderBar ? 'pb-32 md:pb-16' : 'pb-16'])>
+    <div class="wrap grid gap-x-8 gap-y-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+            <p class="title-3 flex items-center gap-4 font-semibold">
+                <img src="{{ asset('images/logo.svg') }}" alt="" width="56" height="56" loading="lazy" class="size-14">
                 {{ $book['business'] }}
             </p>
-            <p class="mt-5">{{ __('common.footer.questions') }}</p>
-            <x-contact-links class="mt-3" />
+            <dl class="mt-8 grid gap-6 sm:grid-cols-2">
+                <div>
+                    <dt class="small">{{ __('common.phone_label') }}</dt>
+                    <dd><a @if ($url = Contact::phoneUrl()) href="{{ $url }}" @endif class="inline-flex min-h-12 items-center text-xl font-semibold tabular-nums"><span class="ltr">{{ Contact::phone() }}</span></a></dd>
+                </div>
+                <div>
+                    <dt class="small">{{ __('common.whatsapp') }}</dt>
+                    <dd><a @if ($url = Contact::whatsappUrl()) href="{{ $url }}" target="_blank" rel="noopener" @endif class="inline-flex min-h-12 items-center text-xl font-semibold tabular-nums"><span class="ltr">{{ Contact::whatsapp() }}</span></a></dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="small">{{ __('common.address_label') }}</dt>
+                    <dd class="font-semibold">{{ $book['address'] }}</dd>
+                </div>
+            </dl>
         </div>
-        <div class="max-w-prose text-sm">
-            <h2 class="text-base text-white">{{ __('common.footer.privacy_title') }}</h2>
-            <p class="mt-1">{{ __('common.footer.privacy') }}</p>
+        <div class="max-w-prose border-t border-leaf pt-6 lg:col-span-5">
+            <h2 class="title-3">{{ __('common.footer.privacy_title') }}</h2>
+            <p class="small mt-2">{{ __('common.footer.privacy') }}</p>
         </div>
     </div>
 </footer>

@@ -38,3 +38,8 @@ Route::prefix('admin')->name('admin.')->middleware(ForceEnglish::class)->group(f
         Route::put('/password', [Admin\PasswordController::class, 'update']);
     });
 });
+
+// The share picture as a page, to export again after the cover or headline changes.
+if (app()->isLocal()) {
+    Route::view('/share-image', 'share-image');
+}

@@ -10,9 +10,9 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-dvh bg-bench">
+<body class="min-h-dvh bg-paper">
     @auth
-        <header class="bg-mat-900 text-white">
+        <header class="bg-forest text-white">
             <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-1 gap-y-1 px-4 py-2">
                 <img src="{{ asset('images/logo.svg') }}" alt="" class="me-3 size-9">
                 <nav class="flex grow flex-wrap items-center gap-1" aria-label="Admin">

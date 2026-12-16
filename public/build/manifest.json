@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-D7otjXWk.css",
+    "file": "assets/app-DJM2TlVw.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -8,28 +8,36 @@
       "app.css"
     ]
   },
-  "resources/fonts/barlow-latin-400-normal.woff2": {
-    "file": "assets/barlow-latin-400-normal-qiz4-Cze.woff2",
-    "src": "resources/fonts/barlow-latin-400-normal.woff2"
+  "resources/fonts/bricolage-grotesque-latin-700-normal.woff2": {
+    "file": "assets/bricolage-grotesque-latin-700-normal-gtcctNPv.woff2",
+    "src": "resources/fonts/bricolage-grotesque-latin-700-normal.woff2"
   },
-  "resources/fonts/barlow-latin-600-normal.woff2": {
-    "file": "assets/barlow-latin-600-normal-DILqtrty.woff2",
-    "src": "resources/fonts/barlow-latin-600-normal.woff2"
+  "resources/fonts/bricolage-grotesque-latin-800-normal.woff2": {
+    "file": "assets/bricolage-grotesque-latin-800-normal-J50vIsBe.woff2",
+    "src": "resources/fonts/bricolage-grotesque-latin-800-normal.woff2"
   },
-  "resources/fonts/barlow-semi-condensed-latin-700-normal.woff2": {
-    "file": "assets/barlow-semi-condensed-latin-700-normal-BpqDG8I9.woff2",
-    "src": "resources/fonts/barlow-semi-condensed-latin-700-normal.woff2"
+  "resources/fonts/inter-latin-400-normal.woff2": {
+    "file": "assets/inter-latin-400-normal-C38fXH4l.woff2",
+    "src": "resources/fonts/inter-latin-400-normal.woff2"
   },
-  "resources/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2": {
-    "file": "assets/noto-nastaliq-urdu-arabic-400-normal-BVDOj1dq.woff2",
-    "src": "resources/fonts/noto-nastaliq-urdu-arabic-400-normal.woff2"
+  "resources/fonts/inter-latin-600-normal.woff2": {
+    "file": "assets/inter-latin-600-normal-LgqL8muc.woff2",
+    "src": "resources/fonts/inter-latin-600-normal.woff2"
   },
-  "resources/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2": {
-    "file": "assets/noto-nastaliq-urdu-arabic-700-normal-CV4fHIsl.woff2",
-    "src": "resources/fonts/noto-nastaliq-urdu-arabic-700-normal.woff2"
+  "resources/fonts/noto-nastaliq-urdu-400.woff2": {
+    "file": "assets/noto-nastaliq-urdu-400-CKshdAli.woff2",
+    "src": "resources/fonts/noto-nastaliq-urdu-400.woff2"
+  },
+  "resources/fonts/noto-nastaliq-urdu-700.woff2": {
+    "file": "assets/noto-nastaliq-urdu-700-DYeS5sGo.woff2",
+    "src": "resources/fonts/noto-nastaliq-urdu-700.woff2"
+  },
+  "resources/fonts/noto-nastaliq-urdu-label.woff2": {
+    "file": "assets/noto-nastaliq-urdu-label-CEEOfP2X.woff2",
+    "src": "resources/fonts/noto-nastaliq-urdu-label.woff2"
   },
   "resources/js/app.js": {
-    "file": "assets/app-DZoFU-eC.js",
+    "file": "assets/app-CY6L3JwA.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

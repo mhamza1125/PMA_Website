@@ -1,7 +1,7 @@
 <x-layouts.admin title="Settings">
     <div class="max-w-xl rounded-xl bg-white p-6 shadow-sm">
         <h1 class="text-2xl">Settings</h1>
-        <p class="mt-1 text-ink-soft">Changes apply to new orders only. Orders already placed keep their prices.</p>
+        <p class="mt-1 text-forest/80">Changes apply to new orders only. Orders already placed keep their prices.</p>
 
         <form method="post" action="{{ route('admin.settings') }}" class="mt-6 space-y-6" x-data="{ mode: @js(old('delivery_mode', $settings['delivery_mode'])) }">
             @csrf
@@ -13,7 +13,7 @@
                 <legend class="font-semibold">Delivery charge</legend>
                 @foreach (['free' => 'Free delivery', 'fixed' => 'Fixed amount per order'] as $mode => $label)
                     <label class="mt-2 flex items-center gap-3">
-                        <input type="radio" name="delivery_mode" value="{{ $mode }}" x-model="mode" class="size-5 accent-mat-600">
+                        <input type="radio" name="delivery_mode" value="{{ $mode }}" x-model="mode" class="size-5 accent-forest">
                         {{ $label }}
                     </label>
                 @endforeach

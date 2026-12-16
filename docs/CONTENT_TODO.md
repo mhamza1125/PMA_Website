@@ -13,6 +13,8 @@ Fill in each one once in **`lang/en/book.php`** and once in **`lang/ur/book.php`
 | `[BUSINESS NAME]` | `[کاروبار کا نام]` | Shop or publisher name shown beside the logo |
 | `[BOOK TITLE]` | `[کتاب کا نام]` | |
 | `[AUTHOR NAME]` | `[مصنف کا نام]` | |
+| `[ACADEMY ADDRESS]` | `[اکیڈمی کا پتہ]` | Address shown in the footer |
+| `[CALL TIME]` | `[کال کا وقت]` | 24 hours; shown on the thank-you page as "We will call you within …" |
 | `[NUMBER OF PAGES]` | `[صفحات کی تعداد]` | 240 |
 | `[BOOK LANGUAGE]` | `[کتاب کی زبان]` | Urdu |
 | `[DELIVERY TIME]` | `[ڈیلیوری کا وقت]` | 3 to 5 working days |
@@ -41,17 +43,7 @@ Use any Pakistani format, such as `0300-1234567`. The call and WhatsApp buttons 
 
 ## 4. Topics: "What you will learn"
 
-In **`lang/en/home.php`** and **`lang/ur/home.php`**, under `topics.items`. Nine topics are drafted. Compare them with the real table of contents, correct the titles and descriptions, and remove the brackets. Topics can be added or removed; keep both languages the same.
-
-- `[TOPIC 1: Tools and work table]`
-- `[TOPIC 2: Parts of a phone]`
-- `[TOPIC 3: Opening and closing]`
-- `[TOPIC 4: Screen and touch]`
-- `[TOPIC 5: Battery and charging]`
-- `[TOPIC 6: Speaker, mic and camera]`
-- `[TOPIC 7: Using a multimeter]`
-- `[TOPIC 8: Software problems]`
-- `[TOPIC 9: Water damage]`
+In **`lang/en/home.php`** and **`lang/ur/home.php`**, under `topics.items`. The nine titles are the ones given for the redesign; the one-line descriptions under them are drafts. Check both against the real table of contents. Topics can be added or removed; keep both languages the same.
 
 ## 5. Videos
 
@@ -63,22 +55,35 @@ In **`lang/en/home.php`** and **`lang/ur/home.php`**, under `topics.items`. Nine
 
 ## 6. Pictures
 
-All current pictures are drawn placeholders. Replace the files and keep the same names and shapes.
+All current pictures are drawn placeholders. Their originals are in **`resources/images`**. To replace one, put the new photo there under the same name (JPG, PNG or WebP, at least 900 pixels wide), then run:
 
-| File in `public/` | Size | What it should show |
+```
+php artisan site:images
+```
+
+This makes the small AVIF and WebP copies in `public/images` that the page uses. Commit both folders.
+
+| File in `resources/images/` | What it should show |
+|---|---|
+| `book.png` | Front cover, flat and straight, 3 × 4. The page draws the 3D book around it |
+| `gallery/cover.png` | Front cover |
+| `gallery/contents.png` | List of chapters |
+| `gallery/diagram.png` | A page with a diagram |
+| `gallery/steps.png` | A page with repair steps |
+| `gallery/tools.png` | A page about tools |
+| `gallery/back.png` | Back cover |
+
+Pictures can be added or removed in `config/site.php` under `gallery`, with captions in `lang/*/home.php` under `gallery.captions`. **Once real photos are in, set `sample_pictures` to `false`** in `config/site.php`; this removes the "Sample" labels.
+
+Other files in `public/`:
+
+| File | Size | What it is |
 |---|---|---|
-| `images/book.webp` | 600 × 800 | Front cover, top of the page |
-| `images/gallery/cover.webp` | 900 × 1200 | Front cover |
-| `images/gallery/contents.webp` | 900 × 1200 | List of chapters |
-| `images/gallery/diagram.webp` | 900 × 1200 | A page with a diagram |
-| `images/gallery/steps.webp` | 900 × 1200 | A page with repair steps |
-| `images/gallery/tools.webp` | 900 × 1200 | A page about tools |
-| `images/gallery/back.webp` | 900 × 1200 | Back cover |
-| `images/share.jpg` | 1200 × 630, under 300 KB | Preview when the link is shared on WhatsApp or Facebook |
+| `images/share-ur.jpg`, `images/share-en.jpg` | 1200 × 630 | Preview when the link is shared on WhatsApp or Facebook. Made from the page `/share-image?lang=ur` (and `?lang=en`), which only works on your own computer: open it at 1200 × 630 and save a screenshot after changing the cover or headline |
 | `images/logo.svg` | square | Logo for the site, admin and slips |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | 32 × 32 (ico), 180 × 180 (png) | Browser and phone icon |
 
-Pictures can be added or removed in `config/site.php` under `gallery`, with captions in `lang/*/home.php` under `gallery.captions`. If the new pictures have another shape, change `gallery_size` as well.
+`images/share.jpg` is the old preview picture and is no longer used. It can be deleted.
 
 ## 7. Statements to confirm
 

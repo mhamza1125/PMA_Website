@@ -3,6 +3,12 @@
 return [
     'title' => 'Order the book',
     'intro' => 'Fill in your details. We will call you to confirm before we send anything.',
+    'promises' => [
+        'You pay nothing now. Pay cash when the book reaches you.',
+        'We call you before sending. If you change your mind, just tell us.',
+        'The total you see includes delivery. There is nothing more to pay.',
+    ],
+    'questions' => 'Prefer to talk first? Call or message us.',
     'optional' => 'optional',
 
     'fields' => [
@@ -24,6 +30,8 @@ return [
         'landmark' => 'Nearest landmark',
         'landmark_hint' => 'For example a mosque, school or well-known shop',
         'quantity' => 'Number of copies',
+        'fewer' => 'One copy fewer',
+        'more' => 'One copy more',
         'notes' => 'Anything else we should know?',
     ],
 
@@ -66,7 +74,12 @@ return [
         'already' => 'This order was already placed, so we did not create a second one.',
         'number' => 'Order number',
         'keep' => 'Keep this number. You need it to track your order.',
-        'next' => 'We will call you on :phone to confirm the order. Please keep your phone on.',
+        'steps_title' => 'What happens next',
+        'steps' => [
+            ['We call you', 'We will call you within :call_time on :phone to confirm the order. Please keep your phone on.'],
+            ['We deliver', 'After that call the courier brings the book to you. Delivery time: :delivery_time.'],
+            ['You pay cash', 'Give the courier :total when you receive the book. Nothing before that.'],
+        ],
         'duplicate' => 'You also placed order :number recently. If you meant to order only once, tell us when we call.',
         'deliver_to' => 'Deliver to',
         'help' => 'Need to change something? Contact us with your order number.',

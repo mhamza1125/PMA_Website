@@ -24,7 +24,7 @@
     </style>
 </head>
 <body>
-    <div class="no-print flex flex-wrap items-center justify-center gap-3 bg-mat-900 p-3 text-white">
+    <div class="no-print flex flex-wrap items-center justify-center gap-3 bg-forest p-3 text-white">
         <button type="button" class="btn-primary" onclick="window.print()">Print</button>
         <a href="{{ route('admin.orders.index') }}" class="btn-secondary">Back to orders</a>
         <p>{{ $orders->count() }} {{ Str::plural('slip', $orders->count()) }}, 3 per A4 page. In the print window choose A4, scale 100% and no headers or footers.</p>

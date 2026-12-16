@@ -28,18 +28,12 @@ return [
         ['key' => 'sample', 'youtube_id' => null],
     ],
 
-    // Files in public/images/gallery. Captions: lang/*/home.php, gallery.captions.<key>
-    'gallery' => [
-        ['key' => 'cover', 'file' => 'cover.webp'],
-        ['key' => 'contents', 'file' => 'contents.webp'],
-        ['key' => 'diagram', 'file' => 'diagram.webp'],
-        ['key' => 'steps', 'file' => 'steps.webp'],
-        ['key' => 'tools', 'file' => 'tools.webp'],
-        ['key' => 'back', 'file' => 'back.webp'],
-    ],
+    // Pictures in resources/images/gallery, in this order. After replacing a file run
+    // "php artisan site:images". Captions: lang/*/home.php, gallery.captions.<key>
+    'gallery' => ['cover', 'contents', 'diagram', 'steps', 'tools', 'back'],
 
-    // Width and height of every gallery image, so the page does not jump.
-    'gallery_size' => [900, 1200],
+    // Marks the gallery pictures as samples. Set to false once real photos are in place.
+    'sample_pictures' => true,
 
     'order' => [
         'max_quantity' => 10,

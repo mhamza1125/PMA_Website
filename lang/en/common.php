@@ -5,12 +5,16 @@ return [
     'skip' => 'Skip to the main content',
     'language' => 'Language',
     'order_now' => 'Order now',
+    'pay_on_delivery' => 'Pay on delivery',
     'track_order' => 'Track your order',
     'back_home' => 'Back to the book page',
     'call' => 'Call',
     'whatsapp' => 'WhatsApp',
     'close' => 'Close',
     'page_expired' => 'The page was open for a long time, so we refreshed it. Please check your details and send the form again.',
+
+    'phone_label' => 'Phone',
+    'address_label' => 'Address',
 
     'footer' => [
         'questions' => 'Questions about the book or your order?',

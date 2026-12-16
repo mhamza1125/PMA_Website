@@ -11,6 +11,8 @@ return [
     'author' => '[AUTHOR NAME]',
     'pages' => '[NUMBER OF PAGES]',
     'language' => '[BOOK LANGUAGE]',
+    'address' => '[ACADEMY ADDRESS]',
+    'call_time' => '[CALL TIME]',
     'delivery_time' => '[DELIVERY TIME]',
     'return_policy' => '[RETURN POLICY]',
 ];

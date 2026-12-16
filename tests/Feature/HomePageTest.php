@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Setting;
+use App\Support\Picture;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -74,14 +75,17 @@ class HomePageTest extends TestCase
     public function test_share_preview_tags_and_files_exist(): void
     {
         $this->get('/?lang=en')
-            ->assertSee('<meta property="og:image" content="http://localhost/images/share.jpg">', false)
+            ->assertSee('<meta property="og:image" content="http://localhost/images/share-en.jpg">', false)
             ->assertSee('<meta property="og:title"', false)
             ->assertSee('<meta name="description"', false);
 
-        $files = array_merge(
-            ['images/share.jpg', 'images/book.webp', 'images/logo.svg', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png'],
-            array_map(fn ($picture) => "images/gallery/{$picture['file']}", config('site.gallery')),
-        );
+        $files = ['images/share-en.jpg', 'images/share-ur.jpg', 'images/logo.svg', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png'];
+
+        foreach (['book', ...array_map(fn ($key) => "gallery/{$key}", config('site.gallery'))] as $name) {
+            foreach (Picture::WIDTHS as $width) {
+                array_push($files, "images/{$name}-{$width}.avif", "images/{$name}-{$width}.webp");
+            }
+        }
 
         foreach ($files as $file) {
             $this->assertFileExists(public_path($file));
