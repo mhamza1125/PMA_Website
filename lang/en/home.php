@@ -19,23 +19,23 @@ return [
 
     'topics' => [
         'title' => 'What you will learn',
-        'intro' => 'The chapters follow the order of a real repair, from setting up your table to handing back a working phone.',
+        'intro' => 'In the same order as a real repair, from your work table to a working phone.',
         'items' => [
-            ['Tools and work table', 'Which tools you need to begin, which can wait, and how to set up a safe place to work.'],
-            ['Parts of a phone', 'What each part inside an Android phone does and how the parts connect.'],
-            ['Opening and closing', 'How to open a phone without breaking the glass, clips or cables, and close it properly.'],
-            ['Screen and touch', 'How to tell a glass, touch or display fault apart, and how to replace the screen.'],
-            ['Battery and charging', 'What to check when a phone will not charge, drains fast or gets hot.'],
-            ['Speaker, mic and camera', 'Simple tests and replacements for sound, calls and cameras.'],
-            ['Using a multimeter', 'How to measure voltage and continuity to find a fault instead of guessing.'],
-            ['Software problems', 'What to do when a phone hangs, restarts or stays on the logo.'],
-            ['Water damage', 'The right first steps when a phone has been in water, and the mistakes that make it worse.'],
+            'Tools and work table',
+            'Parts of a phone',
+            'Opening and closing',
+            'Screen and touch',
+            'Battery and charging',
+            'Speaker, mic and camera',
+            'Using a multimeter',
+            'Software problems',
+            'Water damage',
         ],
     ],
 
     'videos' => [
         'title' => 'See it before you order',
-        'intro' => 'Short videos about the book and the repairs it teaches.',
+        'intro' => 'Short videos about the book.',
         'play' => 'Play video: :title',
         'soon' => 'Video coming soon',
         'titles' => [
@@ -64,10 +64,10 @@ return [
     'how' => [
         'title' => 'How ordering works',
         'steps' => [
-            ['You order', 'Fill in the short form on this page. It takes about two minutes.'],
-            ['We call you', 'We phone you to confirm the order and your address. Nothing is sent before that call.'],
-            ['We deliver', 'A courier brings the book to your door.'],
-            ['You pay cash', 'Pay the courier when you receive the book.'],
+            ['You order', 'Fill in the short form.'],
+            ['We call you', 'We confirm by phone before sending.'],
+            ['We deliver', 'The courier brings the book.'],
+            ['You pay cash', 'Pay the courier when it arrives.'],
         ],
         'time_label' => 'Delivery time',
         'charge_label' => 'Delivery charge',

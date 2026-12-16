@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-CWM5O50B.css",
+    "file": "assets/app-Cjen73U7.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -37,7 +37,7 @@
     "src": "resources/fonts/noto-nastaliq-urdu-label.woff2"
   },
   "resources/js/app.js": {
-    "file": "assets/app-vRxGUCIa.js",
+    "file": "assets/app-CZYayzIa.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

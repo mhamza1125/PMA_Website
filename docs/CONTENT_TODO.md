@@ -43,7 +43,7 @@ Use any Pakistani format, such as `0300-1234567`. The call and WhatsApp buttons 
 
 ## 4. Topics: "What you will learn"
 
-In **`lang/en/home.php`** and **`lang/ur/home.php`**, under `topics.items`. The nine titles are the ones given for the redesign; the one-line descriptions under them are drafts. Check both against the real table of contents. Topics can be added or removed; keep both languages the same.
+In **`lang/en/home.php`** and **`lang/ur/home.php`**, under `topics.items`. The nine titles are the ones given for the redesign; the page shows only the titles, to keep it short. Check them against the real table of contents. Topics can be added or removed; keep both languages the same.
 
 ## 5. Videos
 

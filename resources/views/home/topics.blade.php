@@ -2,17 +2,13 @@
     <div class="wrap">
         <x-section-heading :title="__('home.topics.title')" :intro="__('home.topics.intro')" />
 
-        {{-- A slider on phones and tablets, a compact grid of nine on wide screens. --}}
-        <x-slider :label="__('home.topics.title')" class="mt-10 lg:mt-14" track="lg:grid lg:grid-cols-3 lg:overflow-visible" controls="lg:hidden">
-            @foreach (__('home.topics.items') as [$topic, $detail])
-                <li class="w-[80vw] max-w-80 shrink-0 snap-start rounded-card border border-line bg-paper p-6 lg:flex lg:w-auto lg:max-w-none lg:gap-5">
-                    <span class="numeral block font-display text-[40px] leading-none font-extrabold tabular-nums" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
-                    <div class="mt-4 lg:mt-0">
-                        <h3 class="title-3">{{ $topic }}</h3>
-                        <p class="small mt-2">{{ $detail }}</p>
-                    </div>
+        <ol class="mt-8 grid grid-cols-2 gap-2 sm:gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-4">
+            @foreach (__('home.topics.items') as $topic)
+                <li class="flex min-h-16 items-center gap-2 rounded-card border border-line bg-paper px-3 py-2 sm:gap-4 sm:px-5 sm:py-3">
+                    <span class="numeral w-7 shrink-0 font-display text-lg sm:w-10 sm:text-2xl font-extrabold tabular-nums" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
+                    <h3 class="text-[15px] leading-5 font-semibold sm:text-[17px] sm:leading-6 lg:text-lg">{{ $topic }}</h3>
                 </li>
             @endforeach
-        </x-slider>
+        </ol>
     </div>
 </section>

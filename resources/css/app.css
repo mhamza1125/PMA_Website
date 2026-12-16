@@ -315,6 +315,11 @@
         line-height: 2.2;
     }
 
+    /* Nastaliq needs taller one-line controls; keep selects as tall as text boxes beside them. */
+    [lang='ur'] :is(input, select).field {
+        min-height: 3.5rem;
+    }
+
     /* Phone numbers, order numbers and prices read left to right inside Urdu text. */
     .ltr {
         direction: ltr;
@@ -332,7 +337,7 @@
 }
 
 @utility section {
-    @apply py-[72px] lg:py-32;
+    @apply py-16 lg:py-24;
 }
 
 /* The only lime button: it orders the book. */
@@ -349,7 +354,7 @@
 }
 
 @utility field {
-    @apply block min-h-[52px] w-full rounded-control border border-edge bg-white px-4 py-2 text-[17px] text-forest focus:border-forest focus:ring-2 focus:ring-forest focus:outline-none aria-invalid:border-danger aria-invalid:ring-1 aria-invalid:ring-danger;
+    @apply block min-h-12 w-full rounded-control border border-edge bg-white px-4 py-2 text-[17px] text-forest focus:border-forest focus:ring-2 focus:ring-forest focus:outline-none aria-invalid:border-danger aria-invalid:ring-1 aria-invalid:ring-danger;
 }
 
 /* Otherwise the browser measures every option, slow with 79 city names in Nastaliq. */

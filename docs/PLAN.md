@@ -138,5 +138,7 @@ Choices the brief left open. Each is the simplest standard option.
 24. **Errors are shown beside each field in the page's language** while filling in the form. The server still checks everything, and without JavaScript the browser's own checks work.
 
 25. **The header links scroll to the sections of the one page** rather than splitting it into several pages: buyers from an ad stay on the page that has the order form. Tracking has its own page, linked from the header and footer.
-26. **Topics, inside pages and videos are sliders** (swipe or arrows) to keep the page short; on wide screens the topics show as a compact grid of nine.
+26. **Inside pages and videos are sliders** (swipe or arrows) to keep the page short. The topics are a compact grid of titles only: two columns on phones, three on wide screens.
 27. **The admin panel has a sidebar** and the order list starts with four cards for the work that is waiting (to confirm, to send, with the courier). Other statuses, dates and slips are in the status list and "More filters".
+28. **The order form is one compact card with two fields per row** on tablets and wider. Hints became examples inside the boxes, and the optional email and note are folded under "Add email or a note" (opened again when they hold a value or an error).
+29. **The way to order is always on screen**: a bottom bar with the total and Order now, and on screens 1400 px or wider a floating button in the corner, where it cannot cover the form.

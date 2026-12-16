@@ -1,7 +1,7 @@
 @props(['orderBar' => false])
 @use('App\Support\Contact')
 
-<footer id="contact" @class(['on-dark bg-forest pt-16 text-white lg:pt-24', $orderBar ? 'pb-32 md:pb-16' : 'pb-16'])>
+<footer id="contact" @class(['on-dark bg-forest pt-16 text-white lg:pt-24', $orderBar ? 'pb-32 min-[1400px]:pb-16' : 'pb-16'])>
     <div class="wrap grid gap-x-8 gap-y-12 lg:grid-cols-12">
         <div class="lg:col-span-7">
             <p class="title-3 flex items-center gap-4 font-semibold">
