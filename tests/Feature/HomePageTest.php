@@ -43,10 +43,10 @@ class HomePageTest extends TestCase
     public function test_price_and_delivery_come_from_the_settings(): void
     {
         Setting::store(['book_price' => 2350, 'delivery_mode' => 'fixed', 'delivery_charge' => 275]);
-        $this->get('/en')->assertSee('Rs 2,625')->assertSeeText('Book Rs 2,350 + delivery Rs 275');
+        $this->get('/')->assertSee('Rs 2,625')->assertSeeText('Book Rs 2,350 + delivery Rs 275');
 
         Setting::store(['delivery_mode' => 'free']);
-        $this->get('/en')->assertSee('Rs 2,350')->assertSeeText('Book Rs 2,350, free delivery')->assertDontSee('275');
+        $this->get('/')->assertSee('Rs 2,350')->assertSeeText('Book Rs 2,350, free delivery')->assertDontSee('275');
     }
 
     public function test_videos_load_nothing_from_youtube_until_clicked(): void
@@ -74,7 +74,7 @@ class HomePageTest extends TestCase
 
     public function test_share_preview_tags_and_files_exist(): void
     {
-        $this->get('/en')
+        $this->get('/')
             ->assertSee('<meta property="og:image" content="http://localhost/images/share-en.jpg">', false)
             ->assertSee('<meta property="og:title"', false)
             ->assertSee('<meta name="description"', false);
@@ -101,6 +101,6 @@ class HomePageTest extends TestCase
 
     public function test_placeholders_stay_visible(): void
     {
-        $this->get('/en')->assertSee('[DELIVERY TIME]')->assertSee('[SAMPLE PAGE 1]')->assertSee('[VIDEO TITLE 1]');
+        $this->get('/')->assertSee('[DELIVERY TIME]')->assertSee('[SAMPLE PAGE 1]')->assertSee('[VIDEO TITLE 1]');
     }
 }

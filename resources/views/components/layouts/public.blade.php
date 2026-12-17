@@ -40,7 +40,7 @@
         @foreach (array_keys(config('site.locales')) as $code)
             <link rel="alternate" hreflang="{{ $code }}" href="{{ Locale::home($code) }}">
         @endforeach
-        <link rel="alternate" hreflang="x-default" href="{{ Locale::home('ur') }}">
+        <link rel="alternate" hreflang="x-default" href="{{ Locale::home('en') }}">
     @else
         <meta name="robots" content="noindex">
     @endif

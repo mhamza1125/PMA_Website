@@ -26,7 +26,7 @@ class TrackingTest extends TestCase
 
         $this->track($number, $phone)->assertSessionHasNoErrors();
 
-        $this->get('/track')->assertOk()->assertSee('BK-10001')->assertSee(OrderStatus::Pending->label('ur'));
+        $this->get('/track')->assertOk()->assertSee('BK-10001')->assertSee(OrderStatus::Pending->label('en'));
     }
 
     public static function waysToWriteIt(): array
@@ -62,7 +62,7 @@ class TrackingTest extends TestCase
     {
         Order::factory()->create(['phone' => '923001234567']);
         Order::factory()->create(['phone' => '923009999999']);
-        $message = ['tracking' => trans('tracking.errors.not_found', [], 'ur')];
+        $message = ['tracking' => trans('tracking.errors.not_found', [], 'en')];
 
         $this->track('BK-10001', '03009999999')->assertSessionHasErrorsIn('tracking', $message);
         $this->track('BK-55555', '03001234567')->assertSessionHasErrorsIn('tracking', $message);
@@ -76,7 +76,7 @@ class TrackingTest extends TestCase
 
         foreach ([['BK-10001', ''], ['', '03001234567'], [['x'], ['y']]] as [$number, $phone]) {
             $this->track($number, $phone)
-                ->assertSessionHasErrorsIn('tracking', ['tracking' => trans('tracking.errors.required', [], 'ur')]);
+                ->assertSessionHasErrorsIn('tracking', ['tracking' => trans('tracking.errors.required', [], 'en')]);
             $this->get('/track')->assertOk();
         }
     }
@@ -87,12 +87,12 @@ class TrackingTest extends TestCase
         $this->track('BK-10001', '03001234567');
         $this->track('BK-10001', '03110000000');
 
-        $this->get('/track')->assertDontSee(OrderStatus::Pending->label('ur'));
+        $this->get('/track')->assertDontSee(OrderStatus::Pending->label('en'));
     }
 
     public function test_lookups_are_limited(): void
     {
-        $this->get('/en');
+        $this->get('/');
 
         foreach (range(1, 10) as $ignored) {
             $this->track('BK-1', '03001234567');

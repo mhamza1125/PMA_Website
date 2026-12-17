@@ -131,10 +131,10 @@ class PlaceOrderTest extends TestCase
 
     public function test_errors_and_typed_values_are_shown_in_the_form(): void
     {
-        $this->get('/en');
+        $this->get('/');
         $this->submitOrder(['name' => 'Ali <b>Raza</b>', 'phone' => '123']);
 
-        $this->get('/en')
+        $this->get('/')
             ->assertSee(trans('order.errors.heading', [], 'en'))
             ->assertSee(trans('order.errors.phone_format', [], 'en'))
             ->assertSee('value="Ali &lt;b&gt;Raza&lt;/b&gt;"', false);
@@ -209,14 +209,14 @@ class PlaceOrderTest extends TestCase
 
     public function test_a_price_change_while_the_page_is_open_must_be_seen_first(): void
     {
-        $this->get('/en');
+        $this->get('/');
         $token = $this->formToken();
         Setting::store(['book_price' => 2000]);
 
         $this->submitOrder(['form_token' => $token])->assertSessionHasErrors('form');
         $this->assertDatabaseEmpty('orders');
 
-        $page = $this->get('/en')->assertSee('Rs 2,200')->getContent();
+        $page = $this->get('/')->assertSee('Rs 2,200')->getContent();
         preg_match('/name="form_token" value="([^"]+)"/', $page, $match);
 
         $this->submitOrder(['form_token' => $match[1]]);
@@ -232,7 +232,7 @@ class PlaceOrderTest extends TestCase
         }
 
         $this->submitOrder(['phone' => '03000000004'])
-            ->assertSessionHasErrors(['form' => trans('order.errors.limit', [], 'ur')]);
+            ->assertSessionHasErrors(['form' => trans('order.errors.limit', [], 'en')]);
         $this->assertSame(3, Order::count());
         $this->get('/')->assertSee('https://wa.me/923007654321', false);
 
@@ -308,7 +308,7 @@ class PlaceOrderTest extends TestCase
 
         $this->from('/')->post('/expired', ['name' => 'Ali'])->assertRedirect('/');
 
-        $this->get('/')->assertSee(trans('common.page_expired', [], 'ur'))->assertSee('value="Ali"', false);
+        $this->get('/')->assertSee(trans('common.page_expired', [], 'en'))->assertSee('value="Ali"', false);
     }
 
     public function test_the_page_script_gets_json_and_moves_on_only_after_the_order_is_saved(): void

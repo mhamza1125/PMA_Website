@@ -3,12 +3,12 @@
 namespace App\Support;
 
 /**
- * Each language of the book page has its own address: / is Urdu, /en is English.
+ * Each language of the book page has its own address: / is English, /ur is Urdu.
  */
 class Locale
 {
     /** The route of the book page in each language. */
-    public const HOME_ROUTES = ['ur' => 'home', 'en' => 'home.en'];
+    public const HOME_ROUTES = ['en' => 'home', 'ur' => 'home.ur'];
 
     /**
      * The book page in a language, by default the one in use.
@@ -17,7 +17,7 @@ class Locale
      */
     public static function home(?string $locale = null, array $query = []): string
     {
-        $route = self::HOME_ROUTES[$locale ?? app()->getLocale()] ?? self::HOME_ROUTES['ur'];
+        $route = self::HOME_ROUTES[$locale ?? app()->getLocale()] ?? self::HOME_ROUTES['en'];
 
         return route($route, $query);
     }

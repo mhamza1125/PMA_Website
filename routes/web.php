@@ -5,11 +5,14 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Middleware\ForceEnglish;
+use App\Support\Locale;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// The book page: Urdu at /, English at /en.
+// The book page: English at /, Urdu at /ur. English used to be at /en; old links still work.
 Route::get('/', HomeController::class)->name('home');
-Route::get('/en', HomeController::class)->name('home.en');
+Route::get('/ur', HomeController::class)->name('home.ur');
+Route::get('/en', fn (Request $request) => redirect()->to(Locale::home('en', $request->query()), 301));
 Route::post('/order', [OrderController::class, 'store'])->name('order.store');
 Route::get('/thank-you', [OrderController::class, 'show'])->name('order.thanks');
 Route::get('/track', [TrackingController::class, 'show'])->name('track');

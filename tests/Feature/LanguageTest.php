@@ -10,44 +10,58 @@ class LanguageTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_first_visit_is_urdu_and_right_to_left(): void
+    public function test_first_visit_is_english_and_left_to_right(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('<html lang="ur" dir="rtl">', false)
-            ->assertSeeInOrder(explode("\n", trans('home.hero.headline', [], 'ur')));
+            ->assertSee('<html lang="en" dir="ltr">', false)
+            ->assertSeeInOrder(explode("\n", trans('home.hero.headline', [], 'en')))
+            ->assertSee('<link rel="canonical" href="http://localhost">', false)
+            ->assertSee('<link rel="alternate" hreflang="x-default" href="http://localhost">', false);
     }
 
-    public function test_english_has_its_own_address(): void
+    public function test_urdu_has_its_own_address(): void
     {
-        $this->get('/en')
+        $this->get('/ur')
             ->assertOk()
-            ->assertSee('<html lang="en" dir="ltr">', false)
-            ->assertSee('<link rel="alternate" hreflang="ur" href="http://localhost">', false)
-            ->assertSee('<link rel="alternate" hreflang="en" href="http://localhost/en">', false)
-            ->assertSee('<link rel="canonical" href="http://localhost/en">', false);
+            ->assertSee('<html lang="ur" dir="rtl">', false)
+            ->assertSeeInOrder(explode("\n", trans('home.hero.headline', [], 'ur')))
+            ->assertSee('<link rel="alternate" hreflang="en" href="http://localhost">', false)
+            ->assertSee('<link rel="alternate" hreflang="ur" href="http://localhost/ur">', false)
+            ->assertSee('<link rel="canonical" href="http://localhost/ur">', false);
+    }
+
+    public function test_the_old_english_address_moves_to_the_home_page_and_keeps_ad_tracking(): void
+    {
+        $this->get('/en')->assertStatus(301)->assertRedirect('http://localhost');
+        $this->get('/en?utm_source=fb&utm_campaign=book')->assertStatus(301)->assertRedirect('http://localhost?utm_source=fb&utm_campaign=book');
     }
 
     public function test_old_lang_links_move_to_the_right_address_and_keep_ad_tracking(): void
     {
-        $this->get('/?lang=en&utm_source=fb')->assertStatus(301)->assertRedirect('http://localhost/en?utm_source=fb');
-        $this->get('/en?lang=ur')->assertStatus(301)->assertRedirect('http://localhost');
+        $this->get('/?lang=ur&utm_source=fb')->assertStatus(301)->assertRedirect('http://localhost/ur?utm_source=fb');
+        $this->get('/ur?lang=en')->assertStatus(301)->assertRedirect('http://localhost');
     }
 
     public function test_home_language_is_remembered_for_other_pages(): void
     {
-        $this->get('/en');
-        $this->get(route('track'))->assertSee('<html lang="en" dir="ltr">', false);
+        $this->get('/ur');
+        $this->get(route('track'))->assertSee('<html lang="ur" dir="rtl">', false);
 
         $this->get('/');
-        $this->get(route('track'))->assertSee('dir="rtl"', false);
+        $this->get(route('track'))->assertSee('<html lang="en" dir="ltr">', false);
+    }
+
+    public function test_other_pages_are_english_on_a_first_visit(): void
+    {
+        $this->get(route('track'))->assertSee('<html lang="en" dir="ltr">', false);
     }
 
     public function test_unknown_language_is_ignored(): void
     {
         $this->get('/?lang=fr')->assertRedirect('http://localhost');
-        $this->get('/?lang[]=en')->assertRedirect('http://localhost');
-        $this->get('/')->assertSee('lang="ur"', false);
+        $this->get('/?lang[]=ur')->assertRedirect('http://localhost');
+        $this->get('/')->assertSee('lang="en"', false);
     }
 
     public function test_both_languages_have_the_same_texts(): void

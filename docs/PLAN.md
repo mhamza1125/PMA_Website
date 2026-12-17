@@ -62,7 +62,7 @@ Laravel's own `users`, `sessions`, `cache` and `jobs` tables are kept.
 
 | Method | URI | Purpose |
 |---|---|---|
-| GET | `/` | The page. `?lang=ur` / `?lang=en` switches language on any public page |
+| GET | `/` | The page in English. `/ur` is the Urdu page; the old `/en` address redirects to `/`. `?lang=ur` / `?lang=en` switches language on any other public page |
 | POST | `/order` | Place an order |
 | GET | `/thank-you` | Thank-you screen for the order in this session |
 | GET / POST | `/track` | Tracking result / lookup |
@@ -112,7 +112,7 @@ Pending confirmation → Confirmed → Dispatched → Delivered
 
 Choices the brief left open. Each is the simplest standard option.
 
-1. **Urdu is the default language** because the buyers are mainly Urdu readers. Change it with `APP_LOCALE`. Ads can link straight to a language with `/?lang=en`.
+1. **English is the default language** (`/`, and `APP_LOCALE=en` for the other pages). Ads for Urdu readers link straight to `/ur`.
 2. **Order numbers come from a counter row** incremented inside the order's transaction. The row lock serialises concurrent orders, and a rolled-back order leaves no gap.
 3. **The form token is an encrypted value** holding a UUID, the time the form was shown and the prices shown. It covers double submits (UUID is unique on `orders`) and the minimum time on page, with no extra table.
 4. **If the price changes while a buyer has the page open**, the order is returned with the new total to review, never silently charged at a different price.

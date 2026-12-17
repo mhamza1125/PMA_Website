@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 class SetLocale
 {
     /**
-     * The book page takes its language from its address (/ or /en). Other pages
+     * The book page takes its language from its address (/ or /ur). Other pages
      * use ?lang= when it names a language we have, else the last one chosen.
      */
     public function handle(Request $request, Closure $next): Response
