@@ -6,13 +6,15 @@
 */
 
 return [
-    'business' => '[کاروبار کا نام]',
+    'business' => 'پنجاب موبائل اکیڈمی اینڈ ریپئرنگ سینٹر',
     'title' => '[کتاب کا نام]',
     'author' => '[مصنف کا نام]',
     'pages' => '[صفحات کی تعداد]',
     'language' => '[کتاب کی زبان]',
-    'address' => '[اکیڈمی کا پتہ]',
+    'address' => '[BUSINESS ADDRESS]',
     'call_time' => '[کال کا وقت]',
-    'delivery_time' => '[ڈیلیوری کا وقت]',
+    'delivery_time' => '[DELIVERY TIME]',
+    'delivery_areas' => '[DELIVERY AREAS]',
+    'damaged_policy' => '[DAMAGED BOOK POLICY]',
     'return_policy' => '[واپسی کی پالیسی]',
 ];

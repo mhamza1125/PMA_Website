@@ -9,6 +9,8 @@ use App\Models\Setting;
 use App\Services\OrderLimiter;
 use App\Services\PlaceOrder;
 use App\Services\Pricing;
+use App\Support\Locale;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -19,11 +21,31 @@ class OrderController extends Controller
 {
     public function __construct(private PlaceOrder $placeOrder, private OrderLimiter $limiter) {}
 
-    public function store(StoreOrderRequest $request): RedirectResponse
+    /**
+     * The page sends the form with fetch() and asks for JSON, so that a failure keeps
+     * everything typed. Without JavaScript the browser posts it and is redirected.
+     */
+    public function store(StoreOrderRequest $request): RedirectResponse|JsonResponse
     {
         // Repeated clicks on one form wait here, so the later ones find the finished order.
-        return Cache::lock('order-form:'.$request->formToken()->id, 30)
+        $result = Cache::lock('order-form:'.$request->formToken()->id, 30)
             ->block(15, fn () => $this->placeOnce($request));
+
+        if (is_string($result)) {
+            $message = __("order.errors.{$result}");
+
+            return $request->expectsJson()
+                ? response()->json(['message' => $message, 'errors' => ['form' => [$message]]], 422)
+                : redirect()->to(Locale::home().'#order')->withInput()->withErrors(['form' => $message]);
+        }
+
+        $request->session()->put('placed_order_id', $result->id);
+        $request->session()->flash('already_placed', ! $result->wasRecentlyCreated);
+
+        // Only an order that is saved answers with the thank-you address.
+        return $request->expectsJson()
+            ? response()->json(['redirect' => route('order.thanks')], $result->wasRecentlyCreated ? 201 : 200)
+            : redirect()->route('order.thanks');
     }
 
     public function show(Request $request): View|RedirectResponse
@@ -31,7 +53,7 @@ class OrderController extends Controller
         $order = Order::with('duplicateOf')->find($request->session()->get('placed_order_id'));
 
         if (! $order) {
-            return redirect()->route('home');
+            return redirect()->to(Locale::home());
         }
 
         return view('thank-you', [
@@ -41,24 +63,27 @@ class OrderController extends Controller
         ]);
     }
 
-    private function placeOnce(StoreOrderRequest $request): RedirectResponse
+    /**
+     * The order, or the key of the error that stopped it.
+     */
+    private function placeOnce(StoreOrderRequest $request): Order|string
     {
         $token = $request->formToken();
         $details = $request->details();
 
         // A double click, a refresh or the back button: show the order that exists.
         if ($existing = Order::firstWhere('form_token', $token->id)) {
-            return $this->thankYou($request, $existing);
+            return $existing;
         }
 
         $pricing = Pricing::current();
 
         if (! $token->showed($pricing)) {
-            return $this->backToForm('price_changed');
+            return 'price_changed';
         }
 
         if (! $this->limiter->take($request->ip(), $details['phone'])) {
-            return $this->backToForm('limit');
+            return 'limit';
         }
 
         try {
@@ -73,20 +98,6 @@ class OrderController extends Controller
             SendOrderConfirmation::dispatchAfterResponse($order);
         }
 
-        return $this->thankYou($request, $order);
-    }
-
-    private function thankYou(Request $request, Order $order): RedirectResponse
-    {
-        $request->session()->put('placed_order_id', $order->id);
-
-        return redirect()->route('order.thanks')->with('already_placed', ! $order->wasRecentlyCreated);
-    }
-
-    private function backToForm(string $error): RedirectResponse
-    {
-        return redirect()->to(route('home').'#order')
-            ->withInput()
-            ->withErrors(['form' => __("order.errors.{$error}")]);
+        return $order;
     }
 }

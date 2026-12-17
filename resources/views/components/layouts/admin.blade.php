@@ -59,7 +59,7 @@
                 </nav>
 
                 <div class="mt-auto grid gap-1 border-t border-white/15 px-3 py-4">
-                    <a href="{{ route('home') }}" target="_blank" class="flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-white/10">
+                    <a href="{{ \App\Support\Locale::home('ur') }}" target="_blank" class="flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-white/10">
                         <x-admin.icon name="site" /> View the website
                     </a>
                     <form method="post" action="{{ route('admin.logout') }}">

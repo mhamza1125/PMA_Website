@@ -1,0 +1,2283 @@
+/*
+ * The public site: header, footer and the book page (Direction 2 of
+ * public/pma-home-page-design). Sizes and colours come from its DESIGN_SPEC.md.
+ *
+ * Mobile first; the desktop layout starts at 1024px. Only logical properties
+ * (inline/block, start/end) are used, so Urdu mirrors from dir="rtl" alone.
+ * Urdu sizes: headings x0.94 with line height 1.55, other text x1.1 with 1.7.
+ */
+
+:root {
+    --ink: #14241c;
+    --deep: #0b3b2a;
+    --order: #1f7a33;
+    --order-press: #16602a;
+    --lime: #c9dc3a;
+    --leaf: #4aa748;
+    --light: #9cc76e;
+    --tint: #eff6ea;
+    --line: #c5d8c3;
+    --field-line: #6c8574;
+    --muted: #4a5e52;
+    --on-deep: #cfe3d3;
+    --footer-line: #4d7563;
+    --error: #b3261e;
+    --radius-button: 8px;
+    --radius-field: 6px;
+    --radius-panel: 14px;
+
+    --gutter: 20px;
+    --section-gap: 44px;
+    --header-height: 64px;
+    --order-bar-height: 76px;
+
+    --font-heading: 'Barlow Semi Condensed', 'Barlow', Arial, sans-serif;
+    --font-text: 'Barlow', Arial, sans-serif;
+    --heading-lh: 1.1;
+    --text-lh: 1.45;
+}
+
+:root:lang(ur) {
+    --font-heading: 'Gulzar', 'Barlow', serif;
+    --font-text: 'Gulzar', 'Barlow', serif;
+    --heading-lh: 1.55;
+    --text-lh: 1.7;
+}
+
+@media (width >= 1024px) {
+    :root {
+        --gutter: 24px;
+        --section-gap: 80px;
+        --header-height: 80px;
+    }
+}
+
+/* ---------------------------------------------------------------- base */
+
+html {
+    scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+.site {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-text);
+}
+
+/* The other public pages keep the type scale of app.css. */
+.home,
+.site-header,
+.site-footer {
+    font-size: 16px;
+    line-height: var(--text-lh);
+}
+
+/* Gulzar has one weight. The browser must not draw a fake bold. */
+:lang(ur) {
+    font-synthesis: none;
+}
+
+:where(.site) :where(h1, h2, h3, p, ul, ol, figure) {
+    margin: 0;
+}
+
+:where(.site) :where(ul, ol) {
+    padding: 0;
+    list-style: none;
+}
+
+.site :focus-visible {
+    outline: 3px solid var(--order);
+    outline-offset: 3px;
+}
+
+.on-deep :focus-visible,
+.site-footer :focus-visible,
+.hero-intro :focus-visible {
+    outline-color: var(--lime);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    inset-inline-start: 16px;
+    top: -100px;
+    z-index: 60;
+    padding: 8px 16px;
+    border-radius: var(--radius-button);
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+#main:focus {
+    outline: none;
+}
+
+.shell {
+    width: min(1200px, 100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+
+/* Text that must keep its own direction inside Urdu: numbers, prices, [PLACEHOLDERS]. */
+bdi {
+    unicode-bidi: isolate;
+}
+
+/* Arrows point the way the page reads. */
+[dir='rtl'] .flip-rtl {
+    transform: scaleX(-1);
+}
+
+/* ---------------------------------------------------------------- buttons */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 20px;
+    border: 0;
+    border-radius: var(--radius-button);
+    font-family: var(--font-text);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:lang(ur) {
+    font-size: 20px;
+    font-weight: 400;
+    /* Nastaliq sits high in its line box; this centres it by eye. */
+    padding-top: 0.12em;
+}
+
+.button-order {
+    background: var(--order);
+    color: #fff;
+}
+
+.button-order:hover,
+.button-order:active {
+    background: var(--order-press);
+}
+
+.button-lime {
+    background: var(--lime);
+    color: var(--ink);
+}
+
+.button-lime:hover {
+    background: #d6e65a;
+}
+
+.button:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.round-button {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1.5px solid var(--field-line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.round-button:hover:not(:disabled) {
+    background: var(--tint);
+}
+
+.round-button:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--header-height);
+    background: #fff;
+}
+
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+}
+
+.header-logo {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.header-logo img {
+    display: block;
+    width: auto;
+    height: 42px;
+}
+
+.header-nav {
+    display: none;
+}
+
+.header-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.header-nav a:lang(ur) {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.header-nav a:hover {
+    color: var(--order);
+}
+
+.lang-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex-shrink: 0;
+    width: 108px;
+    height: 40px;
+    margin-inline-start: auto;
+    padding: 1.5px;
+    border: 1.5px solid var(--field-line);
+    border-radius: 999px;
+    background: #fff;
+}
+
+.lang-option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+/* The pill is 40px high on phones; the tap area reaches 44px. */
+.lang-option::after {
+    content: '';
+    position: absolute;
+    inset: -4px -2px;
+}
+
+.lang-option.is-current {
+    background: var(--ink);
+    color: #fff;
+}
+
+.lang-option:lang(en) {
+    font-family: 'English Label', 'Barlow', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.lang-option:lang(ur) {
+    font-family: 'Gulzar', 'Urdu Label', serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    padding-top: 2px;
+}
+
+/* On phones the switch says EN; the full word is still read out. */
+.lang-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.lang-option a:hover,
+a.lang-option:hover {
+    background: var(--tint);
+}
+
+.header-order {
+    display: none;
+}
+
+.menu-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-inline-end: -8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* The smallest phones (320px): a little less logo and gap so the menu button stays on screen. */
+@media (width < 360px) {
+    .header-row {
+        gap: 8px;
+    }
+
+    .header-logo img {
+        height: 34px;
+    }
+
+    .lang-switch {
+        width: 96px;
+    }
+}
+
+.menu-panel {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    border-top: 1.5px solid var(--line);
+    border-bottom: 1.5px solid var(--line);
+    background: #fff;
+}
+
+.menu-links {
+    display: grid;
+    padding-block: 8px 16px;
+}
+
+.menu-links a:not(.button) {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu-links a:not(.button):lang(ur) {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.menu-links .button {
+    min-height: 54px;
+    margin-top: 16px;
+}
+
+@media (width >= 1024px) {
+    .header-logo img {
+        height: 56px;
+    }
+
+    .lang-switch {
+        width: 168px;
+        height: 44px;
+    }
+
+    .lang-option::after {
+        display: none;
+    }
+
+    .lang-option:lang(en) {
+        font-size: 16px;
+    }
+
+    .lang-long {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+    }
+
+    .lang-short {
+        display: none;
+    }
+
+    .header-order {
+        display: inline-flex;
+        width: 200px;
+        height: 52px;
+        margin-inline-start: 10px;
+    }
+}
+
+@media (width >= 1200px) {
+    /* The links share a 540px row, as in the design. */
+    .header-nav {
+        display: flex;
+        flex: 0 1 540px;
+        justify-content: space-between;
+        gap: 16px;
+        margin-inline-start: auto;
+        margin-inline-end: 12px;
+    }
+
+    .header-nav + .lang-switch {
+        margin-inline-start: 0;
+    }
+
+    .menu-button,
+    .menu-panel {
+        display: none;
+    }
+}
+
+/* ---------------------------------------------------------------- headings */
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: var(--heading-lh);
+}
+
+.section-title:lang(ur) {
+    margin-top: 6px;
+    font-size: 26px;
+    font-weight: 400;
+}
+
+/* Nastaliq rises high above its line: the design leaves it more room on top. */
+.home-section .section-title:lang(ur),
+.steps-band .section-title:lang(ur) {
+    margin-bottom: 12px;
+}
+
+@media (width >= 1024px) {
+    .section-title {
+        font-size: 40px;
+    }
+
+    .section-title:lang(ur) {
+        margin-top: 8px;
+        font-size: 38px;
+    }
+
+    .section-title:lang(ur),
+    .home-section .section-title:lang(ur),
+    .steps-band .section-title:lang(ur) {
+        margin-bottom: 22px;
+    }
+}
+
+.home-section {
+    padding-top: var(--section-gap);
+}
+
+.home-section .section-title {
+    margin-bottom: 18px;
+}
+
+@media (width >= 1024px) {
+    .home-section .section-title {
+        margin-bottom: 30px;
+    }
+}
+
+/* ---------------------------------------------------------------- book cover */
+
+.cover {
+    --cover-width: 158px;
+    --shadow: calc(var(--cover-width) * 8 / 330);
+    flex-shrink: 0;
+    width: var(--cover-width);
+    container-type: inline-size;
+    border-radius: 4px;
+    box-shadow: var(--shadow) var(--shadow) 0 #062619;
+}
+
+[dir='rtl'] .cover {
+    box-shadow: calc(var(--shadow) * -1) var(--shadow) 0 #062619;
+}
+
+.cover-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1.4;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.cover-drawn {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 1.4;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--ink);
+}
+
+.cover-head {
+    height: 34cqw;
+    padding: 6.5cqw 7.3cqw 0;
+}
+
+.cover-title {
+    font-family: var(--font-heading);
+    font-size: 12.1cqw;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.cover-subtitle {
+    margin-top: 0.8cqw;
+    font-size: 5cqw;
+    line-height: 1.45;
+}
+
+.cover-picture {
+    display: grid;
+    place-items: center;
+    height: 87.9cqw;
+    background: var(--deep);
+}
+
+.cover-picture img {
+    display: block;
+    width: 80.6cqw;
+    height: auto;
+}
+
+.cover-author {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding-inline: 7.3cqw;
+    font-size: 6.25cqw;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.cover:lang(ur) .cover-head {
+    padding-top: 4cqw;
+}
+
+.cover:lang(ur) .cover-title {
+    font-size: 11.25cqw;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.cover:lang(ur) .cover-subtitle {
+    margin-top: -1cqw;
+    font-size: 5.8cqw;
+    line-height: 1.7;
+}
+
+.cover:lang(ur) .cover-author {
+    font-size: 6.7cqw;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* ---------------------------------------------------------------- hero */
+
+.hero-intro {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 24px var(--gutter) 38px;
+    background: var(--deep);
+    color: #fff;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.hero-title:lang(ur) {
+    margin-top: 6px;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.hero-sub {
+    margin-top: 14px;
+    color: var(--on-deep);
+    font-size: 16px;
+}
+
+.hero-sub:lang(ur) {
+    margin-top: 2px;
+    font-size: 18px;
+}
+
+.hero-offer {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.hero-cover {
+    --cover-width: 158px;
+}
+
+.hero-details {
+    min-width: 0;
+    padding-top: 10px;
+}
+
+.hero-price {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.hero-price:lang(ur) {
+    margin-top: 4px;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.hero-breakdown {
+    margin-top: 4px;
+    color: var(--on-deep);
+    font-size: 15px;
+}
+
+.hero-breakdown:lang(ur) {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+.hero-checks,
+.hero-questions {
+    display: none;
+}
+
+.hero-note {
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.hero-note:lang(ur) {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.hero-order {
+    display: flex;
+    width: 100%;
+    height: 60px;
+    margin-top: 18px;
+    font-size: 22px;
+}
+
+.hero-order:lang(ur) {
+    font-size: 25px;
+}
+
+.hero-intro:lang(ur) {
+    padding-bottom: 50px;
+}
+
+/* ---------------------------------------------------------------- order form */
+
+.order-card {
+    padding-block: 36px 0;
+    scroll-margin-top: var(--header-height);
+}
+
+.order-card:focus {
+    outline: none;
+}
+
+.order-title {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: var(--heading-lh);
+}
+
+.order-card:lang(ur) {
+    padding-top: 39px;
+}
+
+.order-title:lang(ur) {
+    font-size: 26px;
+    font-weight: 400;
+}
+
+.order-form:lang(ur) {
+    margin-top: 13px;
+}
+
+.order-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 16px;
+    row-gap: 18px;
+    margin-top: 20px;
+}
+
+.order-form > .form-error,
+.order-form > .field-address,
+.order-form > .field-more,
+.order-form > .order-total,
+.order-form > .order-submit,
+.order-form > .field-whatsapp-same {
+    grid-column: 1 / -1;
+}
+
+.order-form > .field-whatsapp-same {
+    margin-top: -6px;
+}
+
+.trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.form-field {
+    min-width: 0;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.field-label:lang(ur) {
+    margin-bottom: -2px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1.5px solid var(--field-line);
+    border-radius: var(--radius-field);
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 17px;
+    line-height: normal;
+}
+
+.input:lang(ur) {
+    font-size: 19px;
+    padding-top: 2px;
+}
+
+/* Numbers are typed left to right, in Barlow, even on the Urdu page. */
+.input-ltr,
+.input-ltr:lang(ur) {
+    direction: ltr;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 17px;
+    padding-top: 0;
+}
+
+[dir='rtl'] .input-ltr {
+    text-align: right;
+}
+
+.input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.input:focus {
+    border-color: var(--ink);
+    outline: 3px solid var(--order);
+    outline-offset: 1px;
+}
+
+.input[aria-invalid='true'] {
+    border: 2px solid var(--error);
+}
+
+textarea.input {
+    height: auto;
+    min-height: 96px;
+    padding-block: 12px;
+    line-height: var(--text-lh);
+    resize: vertical;
+}
+
+.select-box {
+    position: relative;
+}
+
+.select-box select {
+    padding-inline-end: 48px;
+    appearance: none;
+    cursor: pointer;
+    /* The browser would measure every option, slow with 80 city names in Nastaliq. */
+    field-sizing: fixed;
+}
+
+.select-arrow {
+    position: absolute;
+    inset-inline-end: 18px;
+    top: 21px;
+    color: var(--ink);
+    pointer-events: none;
+}
+
+.field-error {
+    margin-top: 6px;
+    color: var(--error);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.field-error:lang(ur) {
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.form-error {
+    padding: 12px 16px;
+    border: 2px solid var(--error);
+    border-radius: var(--radius-field);
+    color: var(--error);
+    font-weight: 700;
+}
+
+.form-error:lang(ur) {
+    font-weight: 400;
+    font-size: 18px;
+}
+
+.form-error:focus {
+    outline: 3px solid var(--order);
+}
+
+/* The tick box: 26px, with a 44px tap area. */
+.check {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-block: -9px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.check:lang(ur) {
+    font-size: 18px;
+}
+
+.check input {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.check-box {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--field-line);
+    border-radius: 5px;
+    background: #fff;
+    color: #fff;
+}
+
+.check-box svg {
+    visibility: hidden;
+}
+
+.check input:checked + .check-box {
+    border-color: var(--ink);
+    background: var(--ink);
+}
+
+.check input:checked + .check-box svg {
+    visibility: visible;
+}
+
+.check input:focus-visible + .check-box {
+    outline: 3px solid var(--order);
+    outline-offset: 2px;
+}
+
+.stepper {
+    display: flex;
+    gap: 8px;
+}
+
+.stepper-button {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1.5px solid var(--field-line);
+    border-radius: var(--radius-field);
+    background: var(--tint);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.stepper-button:hover:not(:disabled) {
+    background: #e1eed9;
+}
+
+.stepper-button:disabled {
+    color: #9aab9f;
+    cursor: default;
+}
+
+.stepper-input,
+.stepper-input:lang(ur) {
+    width: 64px;
+    padding: 0;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.stepper-input::-webkit-inner-spin-button,
+.stepper-input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.more-toggle {
+    min-height: 44px;
+    margin-block: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--order);
+    font-family: var(--font-text);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.more-toggle:lang(ur) {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.more-toggle:hover {
+    text-decoration: underline;
+}
+
+.more-fields {
+    display: grid;
+    gap: 18px;
+}
+
+.order-total {
+    margin-top: -8px;
+    padding-top: 16px;
+    border-top: 1.5px solid var(--line);
+}
+
+.order-total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.order-total-label {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.order-total-label:lang(ur) {
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.order-total-amount {
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.order-total-amount:lang(ur) {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.order-breakdown {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.order-breakdown:lang(ur) {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.order-submit {
+    margin-top: -2px;
+}
+
+.order-submit:lang(ur) {
+    margin-top: -14px;
+}
+
+.submit-button {
+    width: 100%;
+    height: 60px;
+    font-size: 22px;
+}
+
+.submit-button:lang(ur) {
+    font-size: 25px;
+}
+
+.order-cod {
+    display: none;
+}
+
+.order-mobile-note {
+    margin-top: 10px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.order-mobile-note:lang(ur) {
+    font-size: 17px;
+}
+
+@media (width >= 1024px) {
+    .hero {
+        padding-block: 48px;
+        background: var(--deep);
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 560fr) minmax(0, 630fr);
+        column-gap: 10px;
+        align-items: start;
+    }
+
+    .hero-intro,
+    .hero-intro:lang(ur) {
+        margin: 0;
+        padding: 4px 0 0;
+        background: none;
+    }
+
+    .hero-title {
+        font-size: 60px;
+    }
+
+    .hero-title:lang(ur) {
+        font-size: 51px;
+        margin-top: 11px;
+    }
+
+    .hero-sub {
+        max-width: 540px;
+        margin-top: 16px;
+        font-size: 20px;
+    }
+
+    .hero-sub:lang(ur) {
+        max-width: 480px;
+        margin-top: 12px;
+        font-size: 20px;
+    }
+
+    .hero-offer {
+        gap: 44px;
+        margin-top: 36px;
+    }
+
+    .hero-offer:lang(ur) {
+        margin-top: 31px;
+    }
+
+    .hero-cover {
+        --cover-width: 240px;
+    }
+
+    .hero-details {
+        padding-top: 0;
+    }
+
+    .hero-price {
+        font-size: 52px;
+    }
+
+    .hero-price:lang(ur) {
+        font-size: 49px;
+        margin-top: 11px;
+    }
+
+    .hero-breakdown {
+        font-size: 18px;
+    }
+
+    .hero-breakdown:lang(ur) {
+        font-size: 20px;
+    }
+
+    .hero-checks {
+        display: grid;
+        gap: 14px;
+        margin-top: 26px;
+    }
+
+    .hero-checks li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .hero-checks:lang(ur) {
+        gap: 6px;
+    }
+
+    .hero-checks li:lang(ur) {
+        gap: 18px;
+        font-size: 20px;
+        font-weight: 400;
+    }
+
+    .hero-checks svg {
+        flex-shrink: 0;
+        color: var(--lime);
+    }
+
+    .hero-questions {
+        display: block;
+        margin-top: 34px;
+        color: var(--on-deep);
+        font-size: 18px;
+    }
+
+    .hero-questions:lang(ur) {
+        margin-top: 26px;
+        font-size: 20px;
+    }
+
+    .hero-note,
+    .hero-order {
+        display: none;
+    }
+
+    .order-card {
+        padding: 32px;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .order-card:lang(ur) {
+        padding-top: 32px;
+    }
+
+    .order-title {
+        margin-top: -4px;
+        font-size: 34px;
+    }
+
+    .order-title:lang(ur) {
+        font-size: 32px;
+        margin-top: 3px;
+    }
+
+    .order-form:lang(ur) {
+        margin-top: 8px;
+    }
+
+    .order-total:lang(ur) {
+        padding-top: 26px;
+    }
+
+    .order-submit:lang(ur) {
+        margin-top: -14px;
+    }
+
+    .order-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .order-form > .field-whatsapp-same {
+        grid-column: 2;
+        margin-top: -6px;
+    }
+
+    .order-form > .field-whatsapp {
+        grid-column: 2;
+    }
+
+    .order-form > .field-city-other {
+        grid-column: 1;
+    }
+
+    .order-submit {
+        display: grid;
+        grid-template-columns: minmax(0, 317fr) minmax(0, 229fr);
+        column-gap: 20px;
+        align-items: center;
+    }
+
+    .order-cod {
+        display: grid;
+    }
+
+    .order-cod strong {
+        font-size: 17px;
+    }
+
+    .order-cod span {
+        color: var(--muted);
+        font-size: 15px;
+    }
+
+    .order-cod:lang(ur) strong {
+        font-size: 19px;
+        font-weight: 400;
+    }
+
+    .order-cod:lang(ur) span {
+        font-size: 17px;
+    }
+
+    .order-mobile-note {
+        display: none;
+    }
+}
+
+/* ---------------------------------------------------------------- steps */
+
+.steps-band {
+    margin-top: 88px;
+    padding-block: 36px 34px;
+    background: var(--tint);
+}
+
+.steps-band .section-title {
+    margin-bottom: 18px;
+}
+
+.steps {
+    display: grid;
+}
+
+/* On phones the circles are 84px apart. */
+.step:not(:last-child) {
+    min-height: 84px;
+}
+
+.step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 18px;
+    align-content: start;
+}
+
+/* The line that joins each circle to the next. */
+.step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 21px;
+    top: 22px;
+    width: 2px;
+    height: 100%;
+    background: var(--field-line);
+}
+
+.step-number {
+    position: relative;
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--order);
+    color: #fff;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.step-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.step-title:lang(ur) {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.55;
+    margin-top: 5px;
+}
+
+.step-text {
+    margin-top: 1px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.step-text:lang(ur) {
+    margin-top: 3px;
+    font-size: 18px;
+}
+
+.steps-band:lang(ur) {
+    padding-bottom: 25px;
+}
+
+@media (width >= 1024px) {
+    .steps-band {
+        margin-top: 0;
+        padding-block: 60px 63px;
+    }
+
+    .steps-band .section-title {
+        margin-bottom: 30px;
+    }
+
+    .steps-band:lang(ur) {
+        padding-bottom: 27px;
+    }
+
+    .steps {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 36px;
+    }
+
+    .step,
+    .step:not(:last-child) {
+        display: block;
+        min-height: 0;
+    }
+
+    .step:not(:last-child)::before {
+        inset-inline-start: 27px;
+        top: 26px;
+        width: calc(100% + 36px);
+        height: 2px;
+    }
+
+    .step-number {
+        width: 54px;
+        height: 54px;
+        font-size: 24px;
+    }
+
+    .step-title {
+        margin-top: 20px;
+        font-size: 22px;
+    }
+
+    .step-title:lang(ur) {
+        margin-top: 25px;
+        font-size: 24px;
+    }
+
+    .step-text:lang(ur) {
+        margin-top: 6px;
+    }
+
+    .step-text {
+        margin-top: 2px;
+        font-size: 17px;
+    }
+
+    .step-text:lang(ur) {
+        font-size: 19px;
+    }
+}
+
+/* ---------------------------------------------------------------- what you will learn */
+
+/* One tint panel split into nine by 4px white lines: the gaps show the white page. */
+.learn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    overflow: clip;
+    border-radius: var(--radius-panel);
+}
+
+.learn-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 105px;
+    padding: 8px 6px;
+    background: var(--tint);
+    text-align: center;
+}
+
+.learn-icon {
+    color: var(--order);
+}
+
+.learn-icon,
+.learn-icon svg {
+    display: block;
+    width: 34px;
+    height: 34px;
+}
+
+.learn-label {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.learn-label:lang(ur) {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.learn-item:lang(ur) {
+    gap: 2px;
+    padding-block: 4px;
+}
+
+@media (width >= 1024px) {
+    .learn-item {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 20px;
+        min-height: 93px;
+        padding: 8px 30px;
+        text-align: start;
+    }
+
+    .learn-icon,
+    .learn-icon svg {
+        width: 44px;
+        height: 44px;
+    }
+
+    .learn-label {
+        font-size: 20px;
+    }
+
+    .learn-label:lang(ur) {
+        font-size: 22px;
+    }
+}
+
+/* ---------------------------------------------------------------- look inside */
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.slider-arrows {
+    display: none;
+}
+
+.sample-track {
+    display: flex;
+    gap: 14px;
+    /* On phones the row runs to the screen edge, so the next page shows. */
+    margin-inline-end: calc(var(--gutter) * -1);
+    padding-bottom: 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.sample-track::-webkit-scrollbar {
+    display: none;
+}
+
+.sample {
+    flex: 0 0 232px;
+    scroll-snap-align: start;
+}
+
+.sample-page {
+    display: block;
+    width: 100%;
+    container-type: inline-size;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.sample-sheet {
+    display: block;
+    box-sizing: border-box;
+    aspect-ratio: 276 / 366;
+    padding: 24px 20px;
+    border: 1.5px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.sample-heading {
+    display: block;
+    width: 64%;
+    height: 14px;
+    background: var(--ink);
+}
+
+.sample-picture {
+    display: grid;
+    place-items: center;
+    /* The picture keeps the page's proportions; the rest keeps fixed sizes, as drawn. */
+    height: 47.75cqw;
+    margin-top: 16px;
+    background: var(--tint);
+    color: var(--order);
+}
+
+.sample-picture .topic-icon,
+.sample-picture svg {
+    display: block;
+    width: 60px;
+    height: 60px;
+}
+
+.sample-lines {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.sample-lines span {
+    display: block;
+    height: 6px;
+    background: var(--line);
+}
+
+.sample-lines span:last-child {
+    width: 60%;
+}
+
+.sample-caption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.sample-caption:lang(ur) {
+    margin-top: 16px;
+    font-size: 18px;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    margin-block: -8px -13px;
+}
+
+/* Each dot is 20px wide and 44px high to tap. */
+.slider-dot {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.slider-dot::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--line);
+}
+
+.slider-dot[aria-current='true'] {
+    width: 32px;
+}
+
+.slider-dot[aria-current='true']::before {
+    width: 22px;
+    background: var(--ink);
+}
+
+.sample-dialog {
+    /* Tailwind's reset removes the margin that centres a dialog; put it back. */
+    margin: auto;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 16px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    overflow: auto;
+}
+
+.sample-dialog::backdrop {
+    background: rgb(11 59 42 / 0.75);
+}
+
+.sample-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.sample-dialog-head .sample-caption {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.sample-dialog-head .sample-caption:lang(ur) {
+    font-weight: 400;
+}
+
+/* The larger page is the same drawing, magnified to fit the screen. */
+.sample-dialog {
+    width: fit-content;
+}
+
+.sample-sheet-large {
+    width: 276px;
+    container-type: inline-size;
+    zoom: 0.9;
+}
+
+@media (width >= 360px) {
+    .sample-sheet-large {
+        zoom: 1.1;
+    }
+}
+
+@media (width >= 480px) and (height >= 640px) {
+    .sample-sheet-large {
+        zoom: 1.5;
+    }
+}
+
+@media (width >= 700px) and (height >= 860px) {
+    .sample-sheet-large {
+        zoom: 1.9;
+    }
+}
+
+@media (width >= 1024px) {
+    .slider-arrows {
+        display: flex;
+        gap: 8px;
+    }
+
+    .sample-track {
+        gap: 32px;
+        margin-inline-end: 0;
+    }
+
+    .sample {
+        flex: 0 0 calc((100% - 96px) / 4);
+    }
+
+    .slider-dots {
+        display: none;
+    }
+}
+
+/* ---------------------------------------------------------------- videos */
+
+.video-list {
+    display: grid;
+    gap: 14px;
+}
+
+.video-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--deep);
+}
+
+.video:nth-child(2) .video-thumb {
+    background: #1b5a3c;
+}
+
+.video:nth-child(3) .video-thumb {
+    background: #2f6b45;
+}
+
+/* A drawing at the end side of the picture. */
+.video-icon {
+    position: absolute;
+    inset-inline-end: 3.3cqw;
+    top: 50%;
+    width: 33.7cqw;
+    height: 33.7cqw;
+    color: var(--light);
+    transform: translateY(-50%);
+}
+
+.video-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.video-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+button.video-play {
+    cursor: pointer;
+}
+
+button.video-play:focus-visible {
+    outline-color: var(--lime);
+    outline-offset: -6px;
+}
+
+.play-circle {
+    display: grid;
+    place-items: center;
+    width: 17.5cqw;
+    height: 17.5cqw;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+}
+
+.play-circle svg {
+    width: 37%;
+    height: auto;
+    margin-left: 8%;
+}
+
+.video-thumb iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-title {
+    margin-top: 10px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.video-title:lang(ur) {
+    margin-top: 14px;
+    font-size: 19px;
+    font-weight: 400;
+}
+
+/* Phones: the first video full width, the others as rows. */
+@media (width < 1024px) {
+    .video:first-child {
+        margin-bottom: 0;
+    }
+
+    .video:not(:first-child) {
+        display: grid;
+        grid-template-columns: 156px minmax(0, 1fr);
+        column-gap: 16px;
+        align-items: center;
+    }
+
+    .video:not(:first-child) .video-title {
+        margin-top: 0;
+    }
+
+    .video:not(:first-child) .video-icon {
+        width: 36cqw;
+        height: 36cqw;
+        inset-inline-end: 2cqw;
+    }
+
+    .video:not(:first-child) .play-circle {
+        width: 25.6cqw;
+        height: 25.6cqw;
+    }
+
+    .video:first-child .video-icon {
+        width: 31cqw;
+        height: 31cqw;
+        inset-inline-end: 6cqw;
+    }
+}
+
+@media (width >= 1024px) {
+    .video-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+    }
+
+    .video-title {
+        margin-top: 14px;
+        font-size: 19px;
+    }
+
+    .video-title:lang(ur) {
+        margin-top: 18px;
+        font-size: 21px;
+    }
+}
+
+/* ---------------------------------------------------------------- FAQ */
+
+.faq-help {
+    display: none;
+}
+
+.faq-list {
+    border-top: 1.5px solid var(--line);
+}
+
+.faq-item {
+    border-bottom: 1.5px solid var(--line);
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    box-sizing: border-box;
+    padding-block: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+    list-style: none;
+    cursor: pointer;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question:lang(ur) {
+    padding-block: 10px;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.faq-icon {
+    flex-shrink: 0;
+    margin-inline-end: 6px;
+}
+
+.faq-item[open] .faq-icon-plus {
+    display: none;
+}
+
+.faq-answer {
+    max-width: 306px;
+    margin-top: -5px;
+    padding-bottom: 18px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.faq-answer:lang(ur) {
+    max-width: none;
+    margin-top: -6px;
+    font-size: 18px;
+}
+
+@media (width >= 1024px) {
+    .faq-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 752px);
+        column-gap: 48px;
+        align-items: start;
+    }
+
+    .faq-help {
+        display: block;
+        max-width: 320px;
+        margin-top: 30px;
+        color: var(--muted);
+        font-size: 18px;
+    }
+
+    .faq-help:lang(ur) {
+        margin-top: 24px;
+        font-size: 20px;
+    }
+
+    .faq-question {
+        min-height: 64px;
+        font-size: 19px;
+    }
+
+    .faq-question:lang(ur) {
+        font-size: 21px;
+    }
+
+    .faq-answer {
+        max-width: 708px;
+        margin-top: -7px;
+        font-size: 18px;
+    }
+
+    .faq-answer:lang(ur) {
+        margin-top: -10px;
+        font-size: 20px;
+    }
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.site-footer {
+    margin-top: 48px;
+    padding-block: 32px 48px;
+    background: var(--deep);
+    color: #fff;
+}
+
+.home .site-footer {
+    margin-top: 48px;
+}
+
+/* Room for the order bar, which covers the bottom of the screen on phones. */
+.has-order-bar .site-footer {
+    padding-bottom: calc(48px + var(--order-bar-height) + env(safe-area-inset-bottom));
+}
+
+.site-footer a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 18px;
+}
+
+.footer-logo {
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 94px;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.footer-logo img {
+    width: auto;
+    height: 78px;
+}
+
+.footer-name {
+    padding-top: 10px;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: start;
+}
+
+[dir='rtl'] .footer-name {
+    text-align: right;
+}
+
+.footer-contact {
+    grid-column: 1 / -1;
+    margin-top: 22px;
+    font-size: 17px;
+    line-height: 2.35;
+}
+
+.footer-contact:lang(ur) {
+    font-size: 19px;
+    line-height: 2.1;
+}
+
+.footer-links {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+    padding-block: 4px;
+    border-block: 1px solid var(--footer-line);
+}
+
+.footer-links ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 5px;
+}
+
+/* As in the design: learn and inside in the first column, how and FAQ in the second. */
+.footer-links li:nth-child(1) { grid-area: 1 / 1; }
+.footer-links li:nth-child(2) { grid-area: 2 / 1; }
+.footer-links li:nth-child(3) { grid-area: 1 / 2; }
+.footer-links li:nth-child(4) { grid-area: 2 / 2; }
+.footer-links li:nth-child(5) { grid-area: 3 / 1; }
+
+.footer-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.footer-links a:lang(ur) {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.footer-privacy {
+    grid-column: 1 / -1;
+    margin-top: 14px;
+    color: var(--on-deep);
+    font-size: 15px;
+}
+
+.footer-privacy:lang(ur) {
+    font-size: 17px;
+}
+
+@media (width >= 1024px) {
+    .site-footer,
+    .home .site-footer {
+        margin-top: 80px;
+    }
+
+    .site-footer,
+    .has-order-bar .site-footer {
+        padding-block: 48px 40px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 158px minmax(0, 300px) minmax(0, 1fr) 270px;
+        column-gap: 42px;
+        align-items: start;
+    }
+
+    .footer-logo {
+        width: 158px;
+        height: 160px;
+    }
+
+    .footer-logo img {
+        height: 138px;
+    }
+
+    .footer-name {
+        padding-top: 0;
+        font-size: 22px;
+    }
+
+    .footer-contact,
+    .footer-links {
+        grid-column: auto;
+        margin-top: 0;
+    }
+
+    .footer-links {
+        padding: 0;
+        border: 0;
+    }
+
+    .footer-links ul {
+        display: block;
+    }
+
+    .footer-links a {
+        display: inline-flex;
+        min-height: 40px;
+        font-size: 17px;
+    }
+
+    .footer-links a:lang(ur) {
+        font-size: 19px;
+    }
+
+    .footer-privacy {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid var(--footer-line);
+        font-size: 16px;
+    }
+
+    .footer-privacy:lang(ur) {
+        font-size: 18px;
+    }
+}
+
+/* ---------------------------------------------------------------- order bar (phones) */
+
+.order-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: var(--order-bar-height);
+    box-sizing: border-box;
+    padding: 0 var(--gutter) env(safe-area-inset-bottom);
+    border-top: 1.5px solid var(--line);
+    background: #fff;
+    transition: transform 0.2s ease, visibility 0.2s;
+}
+
+.order-bar.is-hidden {
+    visibility: hidden;
+    transform: translateY(100%);
+}
+
+.order-bar-price {
+    display: grid;
+    line-height: 1.45;
+}
+
+.order-bar-price strong {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.order-bar-price span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.order-bar-price:lang(ur) {
+    line-height: 1.5;
+}
+
+.order-bar-price:lang(ur) strong {
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.order-bar-price:lang(ur) span {
+    font-size: 15px;
+}
+
+.order-bar-button {
+    flex: 0 1 190px;
+    height: 54px;
+    font-size: 20px;
+}
+
+.order-bar-button:lang(ur) {
+    font-size: 22px;
+}
+
+@media (width >= 1024px) {
+    .order-bar {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .order-bar {
+        transition: none;
+    }
+}
+
+/* The smallest phones (320px): a narrower cover leaves the price room for one line. */
+@media (width < 360px) {
+    .hero-offer {
+        gap: 16px;
+    }
+
+    .hero-cover {
+        --cover-width: 130px;
+    }
+
+    .hero-price:lang(ur) {
+        font-size: 30px;
+    }
+}

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\Locale;
 use App\Support\OrderFormToken;
 use App\Support\PhoneNumber;
 use Closure;
@@ -117,7 +118,7 @@ class StoreOrderRequest extends FormRequest
 
     protected function getRedirectUrl(): string
     {
-        return route('home').'#order';
+        return Locale::home().'#order';
     }
 
     /**

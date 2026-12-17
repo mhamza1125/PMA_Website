@@ -92,7 +92,7 @@ class TrackingTest extends TestCase
 
     public function test_lookups_are_limited(): void
     {
-        $this->get('/?lang=en');
+        $this->get('/en');
 
         foreach (range(1, 10) as $ignored) {
             $this->track('BK-1', '03001234567');

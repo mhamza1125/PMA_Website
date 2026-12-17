@@ -7,7 +7,9 @@ use App\Http\Controllers\TrackingController;
 use App\Http\Middleware\ForceEnglish;
 use Illuminate\Support\Facades\Route;
 
+// The book page: Urdu at /, English at /en.
 Route::get('/', HomeController::class)->name('home');
+Route::get('/en', HomeController::class)->name('home.en');
 Route::post('/order', [OrderController::class, 'store'])->name('order.store');
 Route::get('/thank-you', [OrderController::class, 'show'])->name('order.thanks');
 Route::get('/track', [TrackingController::class, 'show'])->name('track');

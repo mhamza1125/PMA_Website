@@ -1,5 +1,11 @@
 <?php
 
+/*
+| The book page. The text comes from pma-home-page-design/content.json.
+| :title, :delivery_time and the other book facts are filled in from book.php,
+| :phone and :whatsapp from config/site.php, prices from /admin/settings.
+*/
+
 return [
     'meta' => [
         'title' => ':title: learn Android phone repair at home',
@@ -7,85 +13,75 @@ return [
     ],
 
     'hero' => [
-        'headline' => 'Learn to repair Android phones yourself',
-        'line' => ':title takes you from opening your first phone to finding the fault and fixing it, one clear step at a time.',
+        'headline' => 'Learn to repair Android phones, step by step',
+        'sub' => 'A printed guide from Punjab Mobile Academy & Repairing Centre, for beginners, students and new repair shops.',
+        'total_price' => 'Total price',
+        'checks' => [
+            'Pay the courier in cash',
+            'No advance payment',
+            'We call before we send it',
+        ],
+        'mobile_note' => 'Pay the courier in cash. No advance payment.',
+        'questions' => 'Questions? Call or WhatsApp :phone',
         'image_alt' => 'Cover of the book :title',
-        'price_label' => 'Price',
-        'delivery_fixed' => '+ :charge delivery',
-        'delivery_free' => 'Free delivery',
-        'total' => 'Total :total, pay on delivery',
-        'cod' => 'No advance payment. Pay cash when the book reaches you.',
     ],
 
-    'topics' => [
+    'cover' => [
+        'subtitle' => 'Android phone repair guide',
+    ],
+
+    'learn' => [
         'title' => 'What you will learn',
-        'intro' => 'In the same order as a real repair, from your work table to a working phone.',
-        'items' => [
-            'Tools and work table',
-            'Parts of a phone',
-            'Opening and closing',
-            'Screen and touch',
-            'Battery and charging',
-            'Speaker, mic and camera',
-            'Using a multimeter',
-            'Software problems',
-            'Water damage',
+        'topics' => [
+            'tools' => 'Tools',
+            'opening-phone' => 'Opening a phone',
+            'screen' => 'Screens',
+            'battery' => 'Batteries',
+            'charging' => 'Charging',
+            'speaker-mic-camera' => 'Speaker, mic, camera',
+            'multimeter' => 'Using a multimeter',
+            'software' => 'Software problems',
+            'water-damage' => 'Water damage',
         ],
+    ],
+
+    'inside' => [
+        'title' => 'Look inside the book',
+        'caption' => '[SAMPLE PAGE :n]',
+        'open' => 'Open larger: :caption',
+        'pages' => 'Sample pages',
+        'go_to' => 'Show page :n',
     ],
 
     'videos' => [
-        'title' => 'See it before you order',
-        'intro' => 'Short videos about the book.',
+        'title' => 'Watch short videos',
         'play' => 'Play video: :title',
-        'soon' => 'Video coming soon',
         'titles' => [
-            'intro' => '[VIDEO 1 TITLE: What the book is about]',
-            'inside' => '[VIDEO 2 TITLE: A look inside the book]',
-            'sample' => '[VIDEO 3 TITLE: A sample repair]',
+            'intro' => '[VIDEO TITLE 1]',
+            'inside' => '[VIDEO TITLE 2]',
+            'sample' => '[VIDEO TITLE 3]',
         ],
     ],
 
-    'gallery' => [
-        'title' => 'Look inside the book',
-        'sample' => 'Sample',
-        'sample_note' => 'These are sample drawings. Photos of the real book will be here.',
-        'facts' => ['author' => 'Author', 'pages' => 'Pages', 'language' => 'Language'],
-        'open' => 'Enlarge picture: :caption',
-        'captions' => [
-            'cover' => 'Front cover',
-            'contents' => 'List of chapters',
-            'diagram' => 'Labelled diagrams',
-            'steps' => 'Step-by-step pages',
-            'tools' => 'Tools guide',
-            'back' => 'Back cover',
-        ],
-    ],
-
-    'how' => [
+    'steps' => [
         'title' => 'How ordering works',
-        'steps' => [
+        'items' => [
             ['You order', 'Fill in the short form.'],
-            ['We call you', 'We confirm by phone before sending.'],
-            ['We deliver', 'The courier brings the book.'],
-            ['You pay cash', 'Pay the courier when it arrives.'],
+            ['We call you', 'We confirm your order and address.'],
+            ['Courier brings the book', 'Delivery time: :delivery_time'],
+            ['You pay cash', ':total, paid to the courier.'],
         ],
-        'time_label' => 'Delivery time',
-        'charge_label' => 'Delivery charge',
-        'charge_fixed' => ':charge per order, however many copies you buy',
-        'charge_free' => 'Free',
     ],
 
     'faq' => [
         'title' => 'Common questions',
+        'help' => 'Still not sure? WhatsApp us on :whatsapp.',
         'items' => [
-            ['Do I need any experience?', 'No. The book starts with the basics: the tools, the parts of a phone and how to open one safely.'],
-            ['Which phones does it cover?', 'It is about Android phones. The methods for finding and fixing faults are similar across most brands.'],
-            ['Which language is the book in?', 'The book is in :language.'],
-            ['How do I pay?', 'In cash, to the courier, when the book reaches you. We never ask for advance payment, card numbers or PIN codes.'],
-            ['How long does delivery take?', 'Delivery takes :delivery_time after we confirm your order by phone.'],
-            ['What if I miss your call?', 'We will try again. You can also call us or send a WhatsApp message with your order number.'],
-            ['Can I change or cancel my order?', 'Yes, until the book has been sent. Tell us when we call, or contact us with your order number.'],
-            ['Can I return the book?', ':return_policy'],
+            ['Do I pay anything in advance?', 'No. You pay the courier :total in cash when the book reaches you.'],
+            ['How long does delivery take?', ':delivery_time'],
+            ['Is the book good for beginners?', 'Yes. It is written for beginners and goes step by step.'],
+            ['Do you deliver to my city?', ':delivery_areas'],
+            ['What if the book arrives damaged?', ':damaged_policy'],
         ],
     ],
 ];

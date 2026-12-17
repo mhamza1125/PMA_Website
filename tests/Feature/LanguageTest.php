@@ -15,22 +15,39 @@ class LanguageTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('<html lang="ur" dir="rtl">', false)
-            ->assertSee(trans('home.hero.headline', [], 'ur'));
+            ->assertSeeInOrder(explode("\n", trans('home.hero.headline', [], 'ur')));
     }
 
-    public function test_chosen_language_is_remembered(): void
+    public function test_english_has_its_own_address(): void
     {
-        $this->get('/?lang=en')->assertSee('<html lang="en" dir="ltr">', false);
-        $this->get('/')->assertSee(trans('home.hero.headline', [], 'en'));
+        $this->get('/en')
+            ->assertOk()
+            ->assertSee('<html lang="en" dir="ltr">', false)
+            ->assertSee('<link rel="alternate" hreflang="ur" href="http://localhost">', false)
+            ->assertSee('<link rel="alternate" hreflang="en" href="http://localhost/en">', false)
+            ->assertSee('<link rel="canonical" href="http://localhost/en">', false);
+    }
 
-        $this->get('/?lang=ur');
-        $this->get('/')->assertSee('dir="rtl"', false);
+    public function test_old_lang_links_move_to_the_right_address_and_keep_ad_tracking(): void
+    {
+        $this->get('/?lang=en&utm_source=fb')->assertStatus(301)->assertRedirect('http://localhost/en?utm_source=fb');
+        $this->get('/en?lang=ur')->assertStatus(301)->assertRedirect('http://localhost');
+    }
+
+    public function test_home_language_is_remembered_for_other_pages(): void
+    {
+        $this->get('/en');
+        $this->get(route('track'))->assertSee('<html lang="en" dir="ltr">', false);
+
+        $this->get('/');
+        $this->get(route('track'))->assertSee('dir="rtl"', false);
     }
 
     public function test_unknown_language_is_ignored(): void
     {
-        $this->get('/?lang=fr')->assertOk()->assertSee('lang="ur"', false);
-        $this->get('/?lang[]=en')->assertOk()->assertSee('lang="ur"', false);
+        $this->get('/?lang=fr')->assertRedirect('http://localhost');
+        $this->get('/?lang[]=en')->assertRedirect('http://localhost');
+        $this->get('/')->assertSee('lang="ur"', false);
     }
 
     public function test_both_languages_have_the_same_texts(): void

@@ -1,42 +1,43 @@
-@props(['orderBar' => false])
+@props(['links'])
 @use('App\Support\Contact')
+@use('App\Support\Text')
 
-<footer id="contact" @class(['on-dark bg-forest pt-16 text-white lg:pt-24', $orderBar ? 'pb-32 min-[1400px]:pb-16' : 'pb-16'])>
-    <div class="wrap grid gap-x-8 gap-y-12 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-            <p class="title-3 flex items-center gap-4 font-semibold">
-                <img src="{{ asset('images/logo.svg') }}" alt="" width="56" height="56" loading="lazy" class="size-14">
-                {{ $book['business'] }}
-            </p>
-            <dl class="mt-8 grid gap-6 sm:grid-cols-2">
-                <div>
-                    <dt class="small">{{ __('common.phone_label') }}</dt>
-                    <dd><a @if ($url = Contact::phoneUrl()) href="{{ $url }}" @endif class="inline-flex min-h-12 items-center text-xl font-semibold tabular-nums"><span class="ltr">{{ Contact::phone() }}</span></a></dd>
-                </div>
-                <div>
-                    <dt class="small">{{ __('common.whatsapp') }}</dt>
-                    <dd><a @if ($url = Contact::whatsappUrl()) href="{{ $url }}" target="_blank" rel="noopener" @endif class="inline-flex min-h-12 items-center text-xl font-semibold tabular-nums"><span class="ltr">{{ Contact::whatsapp() }}</span></a></dd>
-                </div>
-                <div class="sm:col-span-2">
-                    <dt class="small">{{ __('common.address_label') }}</dt>
-                    <dd class="font-semibold">{{ $book['address'] }}</dd>
-                </div>
-            </dl>
+<footer class="site-footer">
+    <div class="shell footer-grid">
+        <div class="footer-logo">
+            <img src="{{ asset('images/logo-stacked.svg') }}" alt="" width="138" height="140" loading="lazy">
         </div>
-        <div class="lg:col-span-5">
-            <nav aria-labelledby="footer-links" class="border-t border-leaf pt-6">
-                <h2 id="footer-links" class="title-3">{{ __('common.links_title') }}</h2>
-                <ul class="mt-2 grid grid-cols-2 gap-x-6">
-                    @foreach (['topics' => '#topics', 'gallery' => '#gallery', 'how' => '#how', 'faq' => '#faq'] as $key => $hash)
-                        <li><a href="{{ request()->routeIs('home') ? '' : route('home') }}{{ $hash }}" class="inline-flex min-h-12 items-center hover:underline">{{ __("common.nav.{$key}") }}</a></li>
-                    @endforeach
-                    <li><a href="{{ route('track') }}" class="inline-flex min-h-12 items-center font-semibold hover:underline">{{ __('common.track_order') }}</a></li>
-                </ul>
-            </nav>
-        <div class="mt-8 max-w-prose border-t border-leaf pt-6">
-            <h2 class="title-3">{{ __('common.footer.privacy_title') }}</h2>
-            <p class="small mt-2">{{ __('common.footer.privacy') }}</p>
-        </div>
-        </div>
+
+        {{-- The design shows the name in English in both languages, as on the logo. --}}
+        <p class="footer-name" lang="en" dir="ltr">{{ trans('book.business', [], 'en') }}</p>
+
+        <ul class="footer-contact">
+            <li>
+                @if ($url = Contact::phoneUrl())
+                    <a href="{{ $url }}">{{ Text::html('common.footer.phone', ['phone' => Contact::phone()]) }}</a>
+                @else
+                    {{ Text::html('common.footer.phone', ['phone' => Contact::phone()]) }}
+                @endif
+            </li>
+            <li>
+                @if ($url = Contact::whatsappUrl())
+                    <a href="{{ $url }}" target="_blank" rel="noopener">{{ Text::html('common.footer.whatsapp', ['whatsapp' => Contact::whatsapp()]) }}</a>
+                @else
+                    {{ Text::html('common.footer.whatsapp', ['whatsapp' => Contact::whatsapp()]) }}
+                @endif
+            </li>
+            <li>{{ Text::html('common.footer.address', ['address' => $book['address']]) }}</li>
+        </ul>
+
+        <nav class="footer-links" aria-label="{{ __('common.links_title') }}">
+            <ul>
+                @foreach (['learn', 'inside', 'how', 'faq'] as $key)
+                    <li><a href="{{ $links[$key] }}">{{ __("common.nav.{$key}") }}</a></li>
+                @endforeach
+                <li><a href="{{ route('track') }}">{{ __('common.nav.track') }}</a></li>
+            </ul>
+        </nav>
+
+        <p class="footer-privacy">{{ __('common.footer.privacy') }}</p>
     </div>
 </footer>

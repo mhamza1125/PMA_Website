@@ -14,13 +14,17 @@ return [
     'page_expired' => 'The page was open for a long time, so we refreshed it. Please check your details and send the form again.',
 
     'nav' => [
-        'topics' => 'Topics',
-        'gallery' => 'Look inside',
+        'learn' => 'What you will learn',
+        'inside' => 'Look inside',
         'videos' => 'Videos',
         'how' => 'How to order',
-        'faq' => 'Questions',
+        'faq' => 'FAQ',
         'track' => 'Track order',
     ],
+    'language_switch' => 'Language',
+    'urdu' => 'اردو',
+    'english' => 'English',
+    'english_short' => 'EN',
     'sections' => 'Sections of this page',
     'menu' => 'Menu',
     'previous' => 'Previous',
@@ -30,8 +34,9 @@ return [
     'address_label' => 'Address',
 
     'footer' => [
-        'questions' => 'Questions about the book or your order?',
-        'privacy_title' => 'Privacy',
-        'privacy' => 'We use your details only to deliver your order and to contact you about it. This site uses Meta (Facebook and Instagram) advertising tracking to measure how well our ads work.',
+        'phone' => 'Phone: :phone',
+        'whatsapp' => 'WhatsApp: :whatsapp',
+        'address' => 'Address: :address',
+        'privacy' => 'Privacy: we use your details only to confirm and deliver your order.',
     ],
 ];

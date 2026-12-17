@@ -6,13 +6,15 @@
 */
 
 return [
-    'business' => '[BUSINESS NAME]',
+    'business' => 'Punjab Mobile Academy & Repairing Centre',
     'title' => '[BOOK TITLE]',
     'author' => '[AUTHOR NAME]',
     'pages' => '[NUMBER OF PAGES]',
     'language' => '[BOOK LANGUAGE]',
-    'address' => '[ACADEMY ADDRESS]',
+    'address' => '[BUSINESS ADDRESS]',
     'call_time' => '[CALL TIME]',
     'delivery_time' => '[DELIVERY TIME]',
+    'delivery_areas' => '[DELIVERY AREAS]',
+    'damaged_policy' => '[DAMAGED BOOK POLICY]',
     'return_policy' => '[RETURN POLICY]',
 ];

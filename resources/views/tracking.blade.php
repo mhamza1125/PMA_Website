@@ -45,6 +45,6 @@
         @endif
 
         <x-contact-links class="mt-10" :text="$order?->order_number" />
-        <a href="{{ route('home') }}" class="link mt-4 inline-flex min-h-12 items-center">{{ __('common.back_home') }}</a>
+        <a href="{{ \App\Support\Locale::home() }}" class="link mt-4 inline-flex min-h-12 items-center">{{ __('common.back_home') }}</a>
     </div>
 </x-layouts.public>

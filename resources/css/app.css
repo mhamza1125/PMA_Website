@@ -1,23 +1,27 @@
 @import 'tailwindcss';
 
+/* The public site and the book page. Unlayered, so it wins over Tailwind's layers. */
+@import './site.css';
+
 /*
- * Fonts are self-hosted: no second connection on slow data, and nothing sent to Google.
- * The Urdu files hold Urdu letters only and load only on pages that contain them.
+ * Fonts are self-hosted as WOFF2: no second connection on slow data, nothing sent
+ * to Google. A file loads only when the page uses a letter in its unicode-range.
+ * Gulzar is cut to the Arabic-script block Urdu uses (179 KB instead of 209 KB).
  */
 @font-face {
-    font-family: 'Noto Nastaliq Urdu';
+    font-family: 'Gulzar';
     font-weight: 400;
     font-display: swap;
-    src: url('../fonts/noto-nastaliq-urdu-400.woff2') format('woff2');
-    unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+    src: url('../fonts/gulzar-urdu-400.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+200C-200F, U+2066-2069, U+FB50-FDFF, U+FE70-FEFC;
 }
 
 @font-face {
-    font-family: 'Noto Nastaliq Urdu';
-    font-weight: 600 800;
+    font-family: 'Gulzar';
+    font-weight: 400;
     font-display: swap;
-    src: url('../fonts/noto-nastaliq-urdu-700.woff2') format('woff2');
-    unicode-range: U+0600-06FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+    src: url('../fonts/gulzar-latin-400.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-205F, U+20AC, U+2122, U+2212;
 }
 
 /* Four letters, for the word "اردو" in the language switch of English pages. */
@@ -25,36 +29,40 @@
     font-family: 'Urdu Label';
     font-weight: 400;
     font-display: swap;
-    src: url('../fonts/noto-nastaliq-urdu-label.woff2') format('woff2');
+    src: url('../fonts/gulzar-label.woff2') format('woff2');
     unicode-range: U+0600-06FF;
 }
 
+/* "English" and "EN" in the language switch of Urdu pages. */
 @font-face {
-    font-family: 'Inter';
-    font-weight: 400;
-    font-display: swap;
-    src: url('../fonts/inter-latin-400-normal.woff2') format('woff2');
-}
-
-@font-face {
-    font-family: 'Inter';
-    font-weight: 600 800;
-    font-display: swap;
-    src: url('../fonts/inter-latin-600-normal.woff2') format('woff2');
-}
-
-@font-face {
-    font-family: 'Bricolage Grotesque';
+    font-family: 'English Label';
     font-weight: 700;
     font-display: swap;
-    src: url('../fonts/bricolage-grotesque-latin-700-normal.woff2') format('woff2');
+    src: url('../fonts/barlow-label-700.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: 'Bricolage Grotesque';
-    font-weight: 800;
+    font-family: 'Barlow';
+    font-weight: 400;
     font-display: swap;
-    src: url('../fonts/bricolage-grotesque-latin-800-normal.woff2') format('woff2');
+    src: url('../fonts/barlow-latin-400.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-205F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+    font-family: 'Barlow';
+    font-weight: 600 800;
+    font-display: swap;
+    src: url('../fonts/barlow-latin-700.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-205F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+    font-family: 'Barlow Semi Condensed';
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/barlow-semi-condensed-latin-700.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-205F, U+20AC, U+2122, U+2212;
 }
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/tailwind.blade.php';
@@ -65,27 +73,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * "Daylight Workshop". Lime is kept for two things only: the buttons that order
- * the book and the price total. Nothing else may use it.
+ * Colour names used by the thank-you, tracking, error and admin pages, mapped to the
+ * tokens of the book page design (see resources/css/site.css).
  */
 @theme {
-    --color-forest: #0f3a29;
-    --color-forest-600: #24553f;
-    --color-leaf: #4da24d;
-    --color-lime: #c3d603;
-    --color-lime-hover: #d2e42a;
-    --color-paper: #f7f6f1;
-    --color-mint: #e3efdd;
-    --color-line: #d9ddd2;
-    --color-edge: #73897c;
-    --color-danger: #a8231a;
+    --color-forest: #0b3b2a;
+    --color-forest-600: #16602a;
+    --color-leaf: #1f7a33;
+    --color-lime: #c9dc3a;
+    --color-lime-hover: #d6e65a;
+    --color-paper: #eff6ea;
+    --color-mint: #eff6ea;
+    --color-line: #c5d8c3;
+    --color-edge: #6c8574;
+    --color-danger: #b3261e;
 
-    --font-sans: 'Inter', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', Roboto, 'Segoe UI', Arial, sans-serif;
-    --font-display: 'Bricolage Grotesque', 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', Roboto, 'Segoe UI', Arial, sans-serif;
+    --font-sans: 'Barlow', 'Gulzar', Arial, sans-serif;
+    --font-display: 'Barlow Semi Condensed', 'Gulzar', Arial, sans-serif;
 
     --radius-card: 14px;
-    --radius-control: 12px;
-    --shadow-soft: 0 20px 40px -20px rgb(15 58 41 / 0.35);
+    --radius-control: 8px;
+    --shadow-soft: 0 0 0 1px rgb(11 59 42 / 0.08);
 }
 
 @layer base {
@@ -96,11 +104,12 @@
 
     /* Urdu pages need no Latin display font, so it is never downloaded there. */
     html[lang='ur'] {
-        --font-display: var(--font-sans);
+        --font-sans: 'Gulzar', 'Barlow', serif;
+        --font-display: 'Gulzar', 'Barlow', serif;
     }
 
     body {
-        @apply bg-white font-sans text-forest antialiased;
+        @apply bg-white font-sans text-[#14241c] antialiased;
     }
 
     h1,
@@ -111,7 +120,7 @@
     }
 
     :focus-visible {
-        outline: 3px solid var(--color-forest);
+        outline: 3px solid var(--color-leaf);
         outline-offset: 3px;
     }
 
@@ -148,9 +157,6 @@
         line-height: 27px;
     }
 
-    html[lang='en'] a[lang='ur'] {
-        font-family: 'Urdu Label', 'Noto Naskh Arabic', 'Segoe UI', Arial, sans-serif;
-    }
 
     .title-1 {
         font-size: 40px;
@@ -311,7 +317,8 @@
  * its own line height, so the Urdu page overrides them all in one place.
  */
 @layer utilities {
-    [lang='ur'] :is(p, li, dt, dd, a, span, strong, label, summary, button, legend, td, th, figcaption, div, h1, h2, h3, input, select, textarea) {
+    /* Pages other than the book page; site.css sets its own line heights. */
+    [lang='ur'] body:not(.home) main :is(p, li, dt, dd, a, span, strong, label, summary, button, legend, td, th, figcaption, div, h1, h2, h3, input, select, textarea) {
         line-height: 2.2;
     }
 

@@ -8,6 +8,7 @@ use App\Models\Order;
 use App\Models\Setting;
 use App\Services\PlaceOrder;
 use App\Services\Pricing;
+use App\Support\Locale;
 use App\Support\OrderFormToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Crypt;
@@ -97,10 +98,10 @@ class PlaceOrderTest extends TestCase
     public function test_invalid_input_is_refused_with_a_message_in_the_buyers_language(array $fields, string $field, string $message): void
     {
         foreach (['ur', 'en'] as $locale) {
-            $this->get("/?lang={$locale}");
+            $this->get(Locale::home($locale));
 
             $this->submitOrder($fields)
-                ->assertRedirect(route('home').'#order')
+                ->assertRedirect(Locale::home($locale).'#order')
                 ->assertSessionHasErrors([$field => trans("order.errors.{$message}", ['max' => 100], $locale)]);
         }
 
@@ -130,10 +131,10 @@ class PlaceOrderTest extends TestCase
 
     public function test_errors_and_typed_values_are_shown_in_the_form(): void
     {
-        $this->get('/?lang=en');
+        $this->get('/en');
         $this->submitOrder(['name' => 'Ali <b>Raza</b>', 'phone' => '123']);
 
-        $this->get('/')
+        $this->get('/en')
             ->assertSee(trans('order.errors.heading', [], 'en'))
             ->assertSee(trans('order.errors.phone_format', [], 'en'))
             ->assertSee('value="Ali &lt;b&gt;Raza&lt;/b&gt;"', false);
@@ -208,14 +209,14 @@ class PlaceOrderTest extends TestCase
 
     public function test_a_price_change_while_the_page_is_open_must_be_seen_first(): void
     {
-        $this->get('/?lang=en');
+        $this->get('/en');
         $token = $this->formToken();
         Setting::store(['book_price' => 2000]);
 
         $this->submitOrder(['form_token' => $token])->assertSessionHasErrors('form');
         $this->assertDatabaseEmpty('orders');
 
-        $page = $this->get('/')->assertSee('Rs 2,200')->getContent();
+        $page = $this->get('/en')->assertSee('Rs 2,200')->getContent();
         preg_match('/name="form_token" value="([^"]+)"/', $page, $match);
 
         $this->submitOrder(['form_token' => $match[1]]);
@@ -308,5 +309,53 @@ class PlaceOrderTest extends TestCase
         $this->from('/')->post('/expired', ['name' => 'Ali'])->assertRedirect('/');
 
         $this->get('/')->assertSee(trans('common.page_expired', [], 'ur'))->assertSee('value="Ali"', false);
+    }
+
+    public function test_the_page_script_gets_json_and_moves_on_only_after_the_order_is_saved(): void
+    {
+        $token = $this->formToken();
+
+        $this->withHeader('Accept', 'application/json')
+            ->submitOrder(['form_token' => $token, 'quantity' => '3'])
+            ->assertCreated()
+            ->assertExactJson(['redirect' => route('order.thanks')]);
+
+        $this->assertSame(1, Order::count());
+        $this->assertSame(3, Order::sole()->quantity);
+
+        // A double tap sends the same token again: the same order, nothing new.
+        $this->withHeader('Accept', 'application/json')
+            ->submitOrder(['form_token' => $token, 'quantity' => '3'])
+            ->assertOk()
+            ->assertExactJson(['redirect' => route('order.thanks')]);
+
+        $this->assertSame(1, Order::count());
+    }
+
+    public function test_the_page_script_gets_field_errors_as_json(): void
+    {
+        $this->withHeader('Accept', 'application/json')
+            ->submitOrder(['phone' => '123', 'name' => ''])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['phone', 'name'])
+            ->assertJsonMissing(['redirect']);
+
+        $this->withHeader('Accept', 'application/json')
+            ->submitOrder(['website' => 'http://spam.example'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('form');
+
+        $this->assertDatabaseEmpty('orders');
+    }
+
+    public function test_a_plus_92_number_and_a_different_whatsapp_are_accepted(): void
+    {
+        $this->withHeader('Accept', 'application/json')
+            ->submitOrder(['phone' => '+92 300 1234567', 'whatsapp_same' => null, 'whatsapp' => '0321-7654321'])
+            ->assertCreated();
+
+        $order = Order::sole();
+        $this->assertSame('923001234567', $order->phone);
+        $this->assertSame('923217654321', $order->whatsapp);
     }
 }

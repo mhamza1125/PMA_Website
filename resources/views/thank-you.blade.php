@@ -13,7 +13,7 @@
     <section class="on-dark bg-forest py-12 text-white lg:py-20">
         <div class="wrap">
             <h1 class="title-2">{{ __('order.thanks.title', ['name' => $order->name]) }}</h1>
-            <p class="mt-2">{{ session('already_placed') ? __('order.thanks.already') : __('order.thanks.received') }}</p>
+            <p class="mt-2">{{ session('already_placed') ? __('order.thanks.already') : __('order.thanks.received', ['phone' => PhoneNumber::display($order->phone)]) }}</p>
 
             <div class="mt-8 border-t border-leaf pt-6">
                 <p>{{ __('order.thanks.number') }}</p>
@@ -45,7 +45,7 @@
             <div class="border-t border-line pt-6">
                 <p>{{ __('order.thanks.help') }}</p>
                 <x-contact-links class="mt-4" :text="$order->order_number" />
-                <a href="{{ route('home') }}" class="link mt-4 inline-flex min-h-12 items-center">{{ __('common.back_home') }}</a>
+                <a href="{{ \App\Support\Locale::home() }}" class="link mt-4 inline-flex min-h-12 items-center">{{ __('common.back_home') }}</a>
             </div>
         </div>
     </div>
